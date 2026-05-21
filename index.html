@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de Receita - Março e Abril 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202020;
+      --muted: #6d6a60;
+      --line: #ded8c9;
+      --panel: #ffffff;
+      --surface: #f6f6f4;
+      --brand: #222222;
+      --brand-2: #b7a066;
+      --brand-3: #7f6b35;
+      --warn: #9a6a13;
+      --down: #b42318;
+      --up: #20744a;
+      --shadow: 0 14px 32px rgba(32, 32, 32, .10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        linear-gradient(180deg, #efefeb 0, var(--surface) 360px),
+        var(--surface);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(183, 160, 102, .28), transparent 26%),
+        linear-gradient(135deg, #202020 0%, #2f2f2c 54%, #151515 100%);
+      color: #fff;
+      padding: 24px 32px 28px;
+      border-bottom: 5px solid var(--brand-2);
+      box-shadow: 0 18px 42px rgba(32, 32, 32, .18);
+    }
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: min(1440px, 100%);
+      margin: 0 auto 24px;
+    }
+    .brand-mark {
+      height: 54px;
+      width: auto;
+      display: block;
+      background: #fff;
+      border-radius: 6px;
+      padding: 8px 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+    }
+    .brand-label {
+      color: #d8c894;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hero-copy {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      max-width: 980px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 8px 0 0;
+      color: #eee8d9;
+      max-width: 900px;
+    }
+    main {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 24px 24px 42px;
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+    .kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--brand-2);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    .kpi strong {
+      display: block;
+      font-size: clamp(22px, 2.6vw, 34px);
+      white-space: nowrap;
+    }
+    .kpi small {
+      display: block;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .section {
+      margin-top: 22px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 0 0 10px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .two-col {
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      min-width: 0;
+    }
+    .chart-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .chart-title strong {
+      color: var(--brand);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+    }
+    .small-chart canvas { height: 260px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    input[type="search"] {
+      flex: 1 1 280px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    select {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 9px;
+      border-bottom: 1px solid #e8edf1;
+      text-align: right;
+      vertical-align: middle;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #292929;
+      color: #f4ead0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+    .table-wrap {
+      max-height: 560px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 74px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      background: #eef3f1;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .positive { color: var(--up); }
+    .negative { color: var(--down); }
+    .badge.positive { background: #e4f4eb; }
+    .badge.negative { background: #fae8e6; }
+    .product-name, .client-name {
+      max-width: 520px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .microbar {
+      display: grid;
+      grid-template-columns: minmax(70px, 1fr) 54px;
+      gap: 8px;
+      align-items: center;
+    }
+    .track {
+      height: 8px;
+      background: #e8e0cf;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      background: var(--brand-2);
+      border-radius: inherit;
+    }
+    .footnote {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 1020px) {
+      .kpis, .two-col { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      header, main { padding-left: 16px; padding-right: 16px; }
+      .kpis, .two-col { grid-template-columns: 1fr; }
+      canvas { height: 280px; }
+      .section-title { align-items: start; flex-direction: column; }
+      .kpi strong { white-space: normal; }
+      .brand-bar { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .brand-label { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-bar">
+      <img class="brand-mark" src="data:image/png;base64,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" alt="Way Investimentos">
+      <span class="brand-label">Receita bruta | Repasse escritório</span>
+    </div>
+    <div class="hero-copy">
+      <h1>Dashboard de Receita</h1>
+      <p>Comparativo de receita bruta por repasse escritório para março e abril de 2026, com evolução por cliente e participação de produtos no total.</p>
+    </div>
+  </header>
+  <main>
+    <section class="grid kpis" id="kpis"></section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Evolução geral</h2>
+        <span class="note">Valores calculados exclusivamente pela coluna Repasse Escritório</span>
+      </div>
+      <div class="grid two-col">
+        <div class="panel">
+          <div class="chart-title"><strong>Receita por mês</strong><span>Março vs Abril</span></div>
+          <canvas id="monthChart"></canvas>
+        </div>
+        <div class="panel small-chart">
+          <div class="chart-title"><strong>Mix por categoria</strong><span>Total dos dois meses</span></div>
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Evolução por cliente</h2>
+        <span class="note">Top 20 por receita acumulada no período</span>
+      </div>
+      <div class="panel">
+        <div class="chart-title"><strong>Clientes com maior receita</strong><span>Março, Abril e variação</span></div>
+        <canvas id="clientChart"></canvas>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Receita e representatividade por produto</h2>
+        <span class="note">Produtos ranqueados por receita bruta acumulada</span>
+      </div>
+      <div class="grid two-col">
+        <div class="panel">
+          <div class="chart-title"><strong>Top produtos</strong><span>Participação no total</span></div>
+          <canvas id="productChart"></canvas>
+        </div>
+        <div class="panel small-chart">
+          <div class="chart-title"><strong>Concentração dos produtos</strong><span>Top 12 sobre receitas positivas</span></div>
+          <canvas id="productShareChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Detalhe por cliente</h2>
+        <span class="note" id="clientCount"></span>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <input id="clientSearch" type="search" placeholder="Buscar cliente">
+          <select id="clientRows">
+            <option value="25">25 linhas</option>
+            <option value="50">50 linhas</option>
+            <option value="100">100 linhas</option>
+            <option value="all">Todas</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Março</th>
+                <th>Abril</th>
+                <th>Variação</th>
+                <th>Variação %</th>
+                <th>Total</th>
+                <th>Rep. total</th>
+              </tr>
+            </thead>
+            <tbody id="clientTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>Detalhe por produto</h2>
+        <span class="note" id="productCount"></span>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <input id="productSearch" type="search" placeholder="Buscar produto">
+          <select id="productRows">
+            <option value="25">25 linhas</option>
+            <option value="50">50 linhas</option>
+            <option value="100">100 linhas</option>
+            <option value="all">Todas</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Março</th>
+                <th>Abril</th>
+                <th>Variação</th>
+                <th>Variação %</th>
+                <th>Total</th>
+                <th>Rep. total</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+        <p class="footnote">Percentuais de representatividade usam a receita total líquida do período como base. Linhas negativas são preservadas para refletir o impacto real no total.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const DATA = {"meta":{"generated_from":["C:\\Users\\leona\\Downloads\\relatório_2026-03-01 (4).csv","C:\\Users\\leona\\Downloads\\relatório_2026-04-01 (2).csv"],"row_count":1654,"months":["Março","Abril"]},"summary":{"marco":10685.41,"abril":10156.05,"total":20841.46,"variacao":-529.36,"variacao_pct":-4.95,"clientes":248,"produtos":290,"categorias":16},"monthTotals":[{"mes":"Março","receita":10685.41},{"mes":"Abril","receita":10156.05}],"clients":[{"cliente":"15522896","marco":1287.45,"abril":1245.09,"variacao":-42.36,"variacao_pct":-3.29,"total":2532.54,"participacao_total_pct":12.15},{"cliente":"4306537","marco":820.47,"abril":812.74,"variacao":-7.73,"variacao_pct":-0.94,"total":1633.21,"participacao_total_pct":7.84},{"cliente":"427879","marco":657.71,"abril":718.45,"variacao":60.74,"variacao_pct":9.24,"total":1376.16,"participacao_total_pct":6.6},{"cliente":"11625644","marco":228.05,"abril":570.36,"variacao":342.31,"variacao_pct":150.1,"total":798.41,"participacao_total_pct":3.83},{"cliente":"399604","marco":430.64,"abril":217.58,"variacao":-213.06,"variacao_pct":-49.48,"total":648.22,"participacao_total_pct":3.11},{"cliente":"208717","marco":380.82,"abril":144.61,"variacao":-236.21,"variacao_pct":-62.03,"total":525.43,"participacao_total_pct":2.52},{"cliente":"510923","marco":445.48,"abril":9.92,"variacao":-435.56,"variacao_pct":-97.77,"total":455.4,"participacao_total_pct":2.19},{"cliente":"3756156","marco":73.02,"abril":379.64,"variacao":306.62,"variacao_pct":419.91,"total":452.66,"participacao_total_pct":2.17},{"cliente":"2492084","marco":228.31,"abril":207.97,"variacao":-20.34,"variacao_pct":-8.91,"total":436.28,"participacao_total_pct":2.09},{"cliente":"12920364","marco":255.44,"abril":164.01,"variacao":-91.43,"variacao_pct":-35.79,"total":419.45,"participacao_total_pct":2.01},{"cliente":"2471574","marco":218.1,"abril":199.78,"variacao":-18.32,"variacao_pct":-8.4,"total":417.88,"participacao_total_pct":2.01},{"cliente":"8101414","marco":0.18,"abril":387.75,"variacao":387.57,"variacao_pct":215316.67,"total":387.93,"participacao_total_pct":1.86},{"cliente":"3505920","marco":185.32,"abril":197.93,"variacao":12.61,"variacao_pct":6.8,"total":383.25,"participacao_total_pct":1.84},{"cliente":"7118251","marco":193.49,"abril":175.19,"variacao":-18.3,"variacao_pct":-9.46,"total":368.68,"participacao_total_pct":1.77},{"cliente":"18751365","marco":190.67,"abril":169.52,"variacao":-21.15,"variacao_pct":-11.09,"total":360.19,"participacao_total_pct":1.73},{"cliente":"3924218","marco":188.48,"abril":166.01,"variacao":-22.47,"variacao_pct":-11.92,"total":354.49,"participacao_total_pct":1.7},{"cliente":"3521868","marco":176.51,"abril":167.64,"variacao":-8.87,"variacao_pct":-5.03,"total":344.15,"participacao_total_pct":1.65},{"cliente":"18592369","marco":0.0,"abril":341.17,"variacao":341.17,"variacao_pct":null,"total":341.17,"participacao_total_pct":1.64},{"cliente":"4270042","marco":176.51,"abril":161.28,"variacao":-15.23,"variacao_pct":-8.63,"total":337.79,"participacao_total_pct":1.62},{"cliente":"2336931","marco":167.37,"abril":138.7,"variacao":-28.67,"variacao_pct":-17.13,"total":306.07,"participacao_total_pct":1.47},{"cliente":"4600982","marco":146.34,"abril":133.88,"variacao":-12.46,"variacao_pct":-8.51,"total":280.22,"participacao_total_pct":1.34},{"cliente":"6887877","marco":155.67,"abril":123.28,"variacao":-32.39,"variacao_pct":-20.81,"total":278.95,"participacao_total_pct":1.34},{"cliente":"472423","marco":244.47,"abril":0.0,"variacao":-244.47,"variacao_pct":-100.0,"total":244.47,"participacao_total_pct":1.17},{"cliente":"486772","marco":126.92,"abril":116.45,"variacao":-10.47,"variacao_pct":-8.25,"total":243.37,"participacao_total_pct":1.17},{"cliente":"4326199","marco":241.38,"abril":0.0,"variacao":-241.38,"variacao_pct":-100.0,"total":241.38,"participacao_total_pct":1.16},{"cliente":"355284","marco":126.2,"abril":107.39,"variacao":-18.81,"variacao_pct":-14.9,"total":233.59,"participacao_total_pct":1.12},{"cliente":"18161150","marco":119.8,"abril":106.9,"variacao":-12.9,"variacao_pct":-10.77,"total":226.7,"participacao_total_pct":1.09},{"cliente":"6047722","marco":109.28,"abril":99.66,"variacao":-9.62,"variacao_pct":-8.8,"total":208.94,"participacao_total_pct":1.0},{"cliente":"512666","marco":204.69,"abril":2.62,"variacao":-202.07,"variacao_pct":-98.72,"total":207.31,"participacao_total_pct":0.99},{"cliente":"4842000","marco":99.34,"abril":91.16,"variacao":-8.18,"variacao_pct":-8.23,"total":190.5,"participacao_total_pct":0.91},{"cliente":"15958703","marco":10.5,"abril":166.29,"variacao":155.79,"variacao_pct":1483.71,"total":176.79,"participacao_total_pct":0.85},{"cliente":"14547296","marco":87.11,"abril":80.31,"variacao":-6.8,"variacao_pct":-7.81,"total":167.42,"participacao_total_pct":0.8},{"cliente":"5379661","marco":78.14,"abril":71.6,"variacao":-6.54,"variacao_pct":-8.37,"total":149.74,"participacao_total_pct":0.72},{"cliente":"2762003","marco":60.18,"abril":85.59,"variacao":25.41,"variacao_pct":42.22,"total":145.77,"participacao_total_pct":0.7},{"cliente":"2991568","marco":70.63,"abril":72.11,"variacao":1.48,"variacao_pct":2.1,"total":142.74,"participacao_total_pct":0.68},{"cliente":"4564892","marco":77.44,"abril":65.16,"variacao":-12.28,"variacao_pct":-15.86,"total":142.6,"participacao_total_pct":0.68},{"cliente":"202451","marco":129.13,"abril":11.58,"variacao":-117.55,"variacao_pct":-91.03,"total":140.71,"participacao_total_pct":0.68},{"cliente":"14362090","marco":64.83,"abril":71.8,"variacao":6.97,"variacao_pct":10.75,"total":136.63,"participacao_total_pct":0.66},{"cliente":"14548799","marco":71.29,"abril":62.14,"variacao":-9.15,"variacao_pct":-12.83,"total":133.43,"participacao_total_pct":0.64},{"cliente":"18590656","marco":6.82,"abril":103.07,"variacao":96.25,"variacao_pct":1411.29,"total":109.89,"participacao_total_pct":0.53},{"cliente":"7742220","marco":54.66,"abril":49.96,"variacao":-4.7,"variacao_pct":-8.6,"total":104.62,"participacao_total_pct":0.5},{"cliente":"9294837","marco":82.49,"abril":21.98,"variacao":-60.51,"variacao_pct":-73.35,"total":104.47,"participacao_total_pct":0.5},{"cliente":"2267620","marco":53.17,"abril":47.95,"variacao":-5.22,"variacao_pct":-9.82,"total":101.12,"participacao_total_pct":0.49},{"cliente":"3910682","marco":49.48,"abril":47.35,"variacao":-2.13,"variacao_pct":-4.3,"total":96.83,"participacao_total_pct":0.46},{"cliente":"2477169","marco":51.44,"abril":44.37,"variacao":-7.07,"variacao_pct":-13.74,"total":95.81,"participacao_total_pct":0.46},{"cliente":"3522054","marco":51.27,"abril":44.51,"variacao":-6.76,"variacao_pct":-13.19,"total":95.78,"participacao_total_pct":0.46},{"cliente":"18609195","marco":0.0,"abril":89.49,"variacao":89.49,"variacao_pct":null,"total":89.49,"participacao_total_pct":0.43},{"cliente":"2352779","marco":84.82,"abril":2.02,"variacao":-82.8,"variacao_pct":-97.62,"total":86.84,"participacao_total_pct":0.42},{"cliente":"2099409","marco":0.0,"abril":85.18,"variacao":85.18,"variacao_pct":null,"total":85.18,"participacao_total_pct":0.41},{"cliente":"3400320","marco":38.08,"abril":46.96,"variacao":8.88,"variacao_pct":23.32,"total":85.04,"participacao_total_pct":0.41},{"cliente":"15196814","marco":46.1,"abril":38.28,"variacao":-7.82,"variacao_pct":-16.96,"total":84.38,"participacao_total_pct":0.4},{"cliente":"2570999","marco":45.0,"abril":35.99,"variacao":-9.01,"variacao_pct":-20.02,"total":80.99,"participacao_total_pct":0.39},{"cliente":"18069874","marco":42.18,"abril":38.7,"variacao":-3.48,"variacao_pct":-8.25,"total":80.88,"participacao_total_pct":0.39},{"cliente":"2482702","marco":76.13,"abril":1.33,"variacao":-74.8,"variacao_pct":-98.25,"total":77.46,"participacao_total_pct":0.37},{"cliente":"11395389","marco":38.35,"abril":35.35,"variacao":-3.0,"variacao_pct":-7.82,"total":73.7,"participacao_total_pct":0.35},{"cliente":"14787341","marco":36.61,"abril":33.61,"variacao":-3.0,"variacao_pct":-8.19,"total":70.22,"participacao_total_pct":0.34},{"cliente":"3319664","marco":35.2,"abril":32.43,"variacao":-2.77,"variacao_pct":-7.87,"total":67.63,"participacao_total_pct":0.32},{"cliente":"4869967","marco":0.0,"abril":66.5,"variacao":66.5,"variacao_pct":null,"total":66.5,"participacao_total_pct":0.32},{"cliente":"4304608","marco":35.29,"abril":30.45,"variacao":-4.84,"variacao_pct":-13.71,"total":65.74,"participacao_total_pct":0.32},{"cliente":"14829728","marco":35.12,"abril":30.53,"variacao":-4.59,"variacao_pct":-13.07,"total":65.65,"participacao_total_pct":0.31},{"cliente":"595635","marco":39.51,"abril":25.86,"variacao":-13.65,"variacao_pct":-34.55,"total":65.37,"participacao_total_pct":0.31},{"cliente":"7326479","marco":35.66,"abril":26.79,"variacao":-8.87,"variacao_pct":-24.87,"total":62.45,"participacao_total_pct":0.3},{"cliente":"2027625","marco":32.68,"abril":28.72,"variacao":-3.96,"variacao_pct":-12.12,"total":61.4,"participacao_total_pct":0.29},{"cliente":"3293004","marco":31.02,"abril":28.44,"variacao":-2.58,"variacao_pct":-8.32,"total":59.46,"participacao_total_pct":0.29},{"cliente":"94753","marco":30.08,"abril":27.47,"variacao":-2.61,"variacao_pct":-8.68,"total":57.55,"participacao_total_pct":0.28},{"cliente":"5890987","marco":0.0,"abril":56.56,"variacao":56.56,"variacao_pct":null,"total":56.56,"participacao_total_pct":0.27},{"cliente":"6532440","marco":0.93,"abril":55.26,"variacao":54.33,"variacao_pct":5841.94,"total":56.19,"participacao_total_pct":0.27},{"cliente":"4628122","marco":28.94,"abril":26.51,"variacao":-2.43,"variacao_pct":-8.4,"total":55.45,"participacao_total_pct":0.27},{"cliente":"9307771","marco":28.8,"abril":26.4,"variacao":-2.4,"variacao_pct":-8.33,"total":55.2,"participacao_total_pct":0.26},{"cliente":"17694892","marco":28.82,"abril":22.57,"variacao":-6.25,"variacao_pct":-21.69,"total":51.39,"participacao_total_pct":0.25},{"cliente":"2795067","marco":26.08,"abril":24.36,"variacao":-1.72,"variacao_pct":-6.6,"total":50.44,"participacao_total_pct":0.24},{"cliente":"4834043","marco":24.47,"abril":22.45,"variacao":-2.02,"variacao_pct":-8.26,"total":46.92,"participacao_total_pct":0.23},{"cliente":"3343895","marco":22.03,"abril":20.26,"variacao":-1.77,"variacao_pct":-8.03,"total":42.29,"participacao_total_pct":0.2},{"cliente":"320125","marco":21.55,"abril":19.93,"variacao":-1.62,"variacao_pct":-7.52,"total":41.48,"participacao_total_pct":0.2},{"cliente":"2294385","marco":41.26,"abril":0.0,"variacao":-41.26,"variacao_pct":-100.0,"total":41.26,"participacao_total_pct":0.2},{"cliente":"18073860","marco":21.23,"abril":19.5,"variacao":-1.73,"variacao_pct":-8.15,"total":40.73,"participacao_total_pct":0.2},{"cliente":"2454863","marco":18.88,"abril":21.5,"variacao":2.62,"variacao_pct":13.88,"total":40.38,"participacao_total_pct":0.19},{"cliente":"2258053","marco":23.91,"abril":14.58,"variacao":-9.33,"variacao_pct":-39.02,"total":38.49,"participacao_total_pct":0.18},{"cliente":"2710756","marco":19.63,"abril":18.13,"variacao":-1.5,"variacao_pct":-7.64,"total":37.76,"participacao_total_pct":0.18},{"cliente":"2618785","marco":36.49,"abril":0.6,"variacao":-35.89,"variacao_pct":-98.36,"total":37.09,"participacao_total_pct":0.18},{"cliente":"438458","marco":6.6,"abril":29.7,"variacao":23.1,"variacao_pct":350.0,"total":36.3,"participacao_total_pct":0.17},{"cliente":"18073861","marco":18.6,"abril":17.09,"variacao":-1.51,"variacao_pct":-8.12,"total":35.69,"participacao_total_pct":0.17},{"cliente":"8531025","marco":18.5,"abril":16.93,"variacao":-1.57,"variacao_pct":-8.49,"total":35.43,"participacao_total_pct":0.17},{"cliente":"528543","marco":16.16,"abril":17.61,"variacao":1.45,"variacao_pct":8.97,"total":33.77,"participacao_total_pct":0.16},{"cliente":"501007","marco":17.65,"abril":16.08,"variacao":-1.57,"variacao_pct":-8.9,"total":33.73,"participacao_total_pct":0.16},{"cliente":"14565073","marco":17.4,"abril":16.0,"variacao":-1.4,"variacao_pct":-8.05,"total":33.4,"participacao_total_pct":0.16},{"cliente":"16860990","marco":18.8,"abril":14.13,"variacao":-4.67,"variacao_pct":-24.84,"total":32.93,"participacao_total_pct":0.16},{"cliente":"4009983","marco":21.08,"abril":11.2,"variacao":-9.88,"variacao_pct":-46.87,"total":32.28,"participacao_total_pct":0.15},{"cliente":"15653394","marco":16.43,"abril":15.02,"variacao":-1.41,"variacao_pct":-8.58,"total":31.45,"participacao_total_pct":0.15},{"cliente":"2391575","marco":15.61,"abril":14.42,"variacao":-1.19,"variacao_pct":-7.62,"total":30.03,"participacao_total_pct":0.14},{"cliente":"4516921","marco":30.03,"abril":0.0,"variacao":-30.03,"variacao_pct":-100.0,"total":30.03,"participacao_total_pct":0.14},{"cliente":"3385675","marco":12.97,"abril":16.72,"variacao":3.75,"variacao_pct":28.91,"total":29.69,"participacao_total_pct":0.14},{"cliente":"2553613","marco":14.97,"abril":13.4,"variacao":-1.57,"variacao_pct":-10.49,"total":28.37,"participacao_total_pct":0.14},{"cliente":"2170825","marco":14.71,"abril":13.49,"variacao":-1.22,"variacao_pct":-8.29,"total":28.2,"participacao_total_pct":0.14},{"cliente":"16307519","marco":22.09,"abril":4.96,"variacao":-17.13,"variacao_pct":-77.55,"total":27.05,"participacao_total_pct":0.13},{"cliente":"324197","marco":14.11,"abril":12.87,"variacao":-1.24,"variacao_pct":-8.79,"total":26.98,"participacao_total_pct":0.13},{"cliente":"249761","marco":12.28,"abril":14.14,"variacao":1.86,"variacao_pct":15.15,"total":26.42,"participacao_total_pct":0.13},{"cliente":"554409","marco":14.72,"abril":10.8,"variacao":-3.92,"variacao_pct":-26.63,"total":25.52,"participacao_total_pct":0.12},{"cliente":"16128103","marco":12.92,"abril":11.64,"variacao":-1.28,"variacao_pct":-9.91,"total":24.56,"participacao_total_pct":0.12},{"cliente":"3889765","marco":12.34,"abril":11.24,"variacao":-1.1,"variacao_pct":-8.91,"total":23.58,"participacao_total_pct":0.11},{"cliente":"380142","marco":19.93,"abril":2.33,"variacao":-17.6,"variacao_pct":-88.31,"total":22.26,"participacao_total_pct":0.11},{"cliente":"397317","marco":13.15,"abril":9.09,"variacao":-4.06,"variacao_pct":-30.87,"total":22.24,"participacao_total_pct":0.11},{"cliente":"2003420","marco":12.79,"abril":8.63,"variacao":-4.16,"variacao_pct":-32.53,"total":21.42,"participacao_total_pct":0.1},{"cliente":"284975","marco":11.12,"abril":9.86,"variacao":-1.26,"variacao_pct":-11.33,"total":20.98,"participacao_total_pct":0.1},{"cliente":"2637525","marco":10.92,"abril":9.72,"variacao":-1.2,"variacao_pct":-10.99,"total":20.64,"participacao_total_pct":0.1},{"cliente":"5100516","marco":10.33,"abril":9.72,"variacao":-0.61,"variacao_pct":-5.91,"total":20.05,"participacao_total_pct":0.1},{"cliente":"4749680","marco":10.46,"abril":8.62,"variacao":-1.84,"variacao_pct":-17.59,"total":19.08,"participacao_total_pct":0.09},{"cliente":"14703975","marco":16.32,"abril":1.9,"variacao":-14.42,"variacao_pct":-88.36,"total":18.22,"participacao_total_pct":0.09},{"cliente":"356738","marco":0.13,"abril":18.08,"variacao":17.95,"variacao_pct":13807.69,"total":18.21,"participacao_total_pct":0.09},{"cliente":"16733621","marco":6.88,"abril":10.89,"variacao":4.01,"variacao_pct":58.28,"total":17.77,"participacao_total_pct":0.09},{"cliente":"17031928","marco":9.01,"abril":8.22,"variacao":-0.79,"variacao_pct":-8.77,"total":17.23,"participacao_total_pct":0.08},{"cliente":"3586902","marco":7.69,"abril":8.68,"variacao":0.99,"variacao_pct":12.87,"total":16.37,"participacao_total_pct":0.08},{"cliente":"7840455","marco":0.31,"abril":15.81,"variacao":15.5,"variacao_pct":5000.0,"total":16.12,"participacao_total_pct":0.08},{"cliente":"4084960","marco":8.39,"abril":7.72,"variacao":-0.67,"variacao_pct":-7.99,"total":16.11,"participacao_total_pct":0.08},{"cliente":"2866965","marco":8.27,"abril":7.78,"variacao":-0.49,"variacao_pct":-5.93,"total":16.05,"participacao_total_pct":0.08},{"cliente":"2467642","marco":11.31,"abril":4.71,"variacao":-6.6,"variacao_pct":-58.36,"total":16.02,"participacao_total_pct":0.08},{"cliente":"16034688","marco":7.93,"abril":6.99,"variacao":-0.94,"variacao_pct":-11.85,"total":14.92,"participacao_total_pct":0.07},{"cliente":"12171993","marco":7.92,"abril":6.9,"variacao":-1.02,"variacao_pct":-12.88,"total":14.82,"participacao_total_pct":0.07},{"cliente":"3426643","marco":7.42,"abril":7.18,"variacao":-0.24,"variacao_pct":-3.23,"total":14.6,"participacao_total_pct":0.07},{"cliente":"4786990","marco":2.77,"abril":11.69,"variacao":8.92,"variacao_pct":322.02,"total":14.46,"participacao_total_pct":0.07},{"cliente":"3813541","marco":7.44,"abril":6.77,"variacao":-0.67,"variacao_pct":-9.01,"total":14.21,"participacao_total_pct":0.07},{"cliente":"4542284","marco":13.97,"abril":0.06,"variacao":-13.91,"variacao_pct":-99.57,"total":14.03,"participacao_total_pct":0.07},{"cliente":"3085064","marco":0.0,"abril":13.74,"variacao":13.74,"variacao_pct":null,"total":13.74,"participacao_total_pct":0.07},{"cliente":"4884344","marco":7.67,"abril":5.99,"variacao":-1.68,"variacao_pct":-21.9,"total":13.66,"participacao_total_pct":0.07},{"cliente":"2761848","marco":7.1,"abril":6.56,"variacao":-0.54,"variacao_pct":-7.61,"total":13.66,"participacao_total_pct":0.07},{"cliente":"2398140","marco":6.53,"abril":7.0,"variacao":0.47,"variacao_pct":7.2,"total":13.53,"participacao_total_pct":0.06},{"cliente":"577423","marco":7.04,"abril":6.43,"variacao":-0.61,"variacao_pct":-8.66,"total":13.47,"participacao_total_pct":0.06},{"cliente":"4895443","marco":6.87,"abril":6.43,"variacao":-0.44,"variacao_pct":-6.4,"total":13.3,"participacao_total_pct":0.06},{"cliente":"17196783","marco":13.04,"abril":0.0,"variacao":-13.04,"variacao_pct":-100.0,"total":13.04,"participacao_total_pct":0.06},{"cliente":"2408532","marco":6.67,"abril":6.19,"variacao":-0.48,"variacao_pct":-7.2,"total":12.86,"participacao_total_pct":0.06},{"cliente":"366430","marco":6.52,"abril":5.99,"variacao":-0.53,"variacao_pct":-8.13,"total":12.51,"participacao_total_pct":0.06},{"cliente":"4897861","marco":6.35,"abril":5.8,"variacao":-0.55,"variacao_pct":-8.66,"total":12.15,"participacao_total_pct":0.06},{"cliente":"15158322","marco":6.26,"abril":5.74,"variacao":-0.52,"variacao_pct":-8.31,"total":12.0,"participacao_total_pct":0.06},{"cliente":"233238","marco":11.9,"abril":0.0,"variacao":-11.9,"variacao_pct":-100.0,"total":11.9,"participacao_total_pct":0.06},{"cliente":"571881","marco":6.45,"abril":5.34,"variacao":-1.11,"variacao_pct":-17.21,"total":11.79,"participacao_total_pct":0.06},{"cliente":"18088984","marco":0.02,"abril":10.66,"variacao":10.64,"variacao_pct":53200.0,"total":10.68,"participacao_total_pct":0.05},{"cliente":"2612696","marco":5.49,"abril":5.01,"variacao":-0.48,"variacao_pct":-8.74,"total":10.5,"participacao_total_pct":0.05},{"cliente":"2044013","marco":8.95,"abril":1.21,"variacao":-7.74,"variacao_pct":-86.48,"total":10.16,"participacao_total_pct":0.05},{"cliente":"3698760","marco":4.85,"abril":4.45,"variacao":-0.4,"variacao_pct":-8.25,"total":9.3,"participacao_total_pct":0.04},{"cliente":"2764932","marco":4.81,"abril":4.41,"variacao":-0.4,"variacao_pct":-8.32,"total":9.22,"participacao_total_pct":0.04},{"cliente":"2079446","marco":4.67,"abril":4.25,"variacao":-0.42,"variacao_pct":-8.99,"total":8.92,"participacao_total_pct":0.04},{"cliente":"5990761","marco":4.34,"abril":4.43,"variacao":0.09,"variacao_pct":2.07,"total":8.77,"participacao_total_pct":0.04},{"cliente":"13656437","marco":4.8,"abril":3.89,"variacao":-0.91,"variacao_pct":-18.96,"total":8.69,"participacao_total_pct":0.04},{"cliente":"12007360","marco":3.87,"abril":3.66,"variacao":-0.21,"variacao_pct":-5.43,"total":7.53,"participacao_total_pct":0.04},{"cliente":"4860564","marco":5.32,"abril":1.83,"variacao":-3.49,"variacao_pct":-65.6,"total":7.15,"participacao_total_pct":0.03},{"cliente":"3308083","marco":3.54,"abril":3.28,"variacao":-0.26,"variacao_pct":-7.34,"total":6.82,"participacao_total_pct":0.03},{"cliente":"67040","marco":3.14,"abril":3.39,"variacao":0.25,"variacao_pct":7.96,"total":6.53,"participacao_total_pct":0.03},{"cliente":"18206690","marco":2.87,"abril":3.63,"variacao":0.76,"variacao_pct":26.48,"total":6.5,"participacao_total_pct":0.03},{"cliente":"14841261","marco":3.21,"abril":2.94,"variacao":-0.27,"variacao_pct":-8.41,"total":6.15,"participacao_total_pct":0.03},{"cliente":"393875","marco":3.2,"abril":2.94,"variacao":-0.26,"variacao_pct":-8.13,"total":6.14,"participacao_total_pct":0.03},{"cliente":"4506629","marco":3.16,"abril":2.92,"variacao":-0.24,"variacao_pct":-7.59,"total":6.08,"participacao_total_pct":0.03},{"cliente":"14453298","marco":2.94,"abril":3.09,"variacao":0.15,"variacao_pct":5.1,"total":6.03,"participacao_total_pct":0.03},{"cliente":"9648603","marco":3.54,"abril":2.49,"variacao":-1.05,"variacao_pct":-29.66,"total":6.03,"participacao_total_pct":0.03},{"cliente":"2568799","marco":3.53,"abril":2.33,"variacao":-1.2,"variacao_pct":-33.99,"total":5.86,"participacao_total_pct":0.03},{"cliente":"18308852","marco":3.01,"abril":2.76,"variacao":-0.25,"variacao_pct":-8.31,"total":5.77,"participacao_total_pct":0.03},{"cliente":"16452263","marco":3.72,"abril":1.97,"variacao":-1.75,"variacao_pct":-47.04,"total":5.69,"participacao_total_pct":0.03},{"cliente":"2546804","marco":2.93,"abril":2.69,"variacao":-0.24,"variacao_pct":-8.19,"total":5.62,"participacao_total_pct":0.03},{"cliente":"17975566","marco":2.71,"abril":2.77,"variacao":0.06,"variacao_pct":2.21,"total":5.48,"participacao_total_pct":0.03},{"cliente":"2781472","marco":2.86,"abril":2.61,"variacao":-0.25,"variacao_pct":-8.74,"total":5.47,"participacao_total_pct":0.03},{"cliente":"11513838","marco":2.69,"abril":2.46,"variacao":-0.23,"variacao_pct":-8.55,"total":5.15,"participacao_total_pct":0.02},{"cliente":"443804","marco":2.56,"abril":2.35,"variacao":-0.21,"variacao_pct":-8.2,"total":4.91,"participacao_total_pct":0.02},{"cliente":"4865028","marco":0.0,"abril":4.66,"variacao":4.66,"variacao_pct":null,"total":4.66,"participacao_total_pct":0.02},{"cliente":"380702","marco":0.0,"abril":4.66,"variacao":4.66,"variacao_pct":null,"total":4.66,"participacao_total_pct":0.02},{"cliente":"8520816","marco":4.01,"abril":0.49,"variacao":-3.52,"variacao_pct":-87.78,"total":4.5,"participacao_total_pct":0.02},{"cliente":"287251","marco":2.32,"abril":2.14,"variacao":-0.18,"variacao_pct":-7.76,"total":4.46,"participacao_total_pct":0.02},{"cliente":"4811137","marco":2.29,"abril":2.11,"variacao":-0.18,"variacao_pct":-7.86,"total":4.4,"participacao_total_pct":0.02},{"cliente":"3509020","marco":2.25,"abril":2.06,"variacao":-0.19,"variacao_pct":-8.44,"total":4.31,"participacao_total_pct":0.02},{"cliente":"3529513","marco":2.17,"abril":1.99,"variacao":-0.18,"variacao_pct":-8.29,"total":4.16,"participacao_total_pct":0.02},{"cliente":"4021997","marco":2.35,"abril":1.7,"variacao":-0.65,"variacao_pct":-27.66,"total":4.05,"participacao_total_pct":0.02},{"cliente":"3057722","marco":2.81,"abril":1.15,"variacao":-1.66,"variacao_pct":-59.07,"total":3.96,"participacao_total_pct":0.02},{"cliente":"4573672","marco":2.01,"abril":1.85,"variacao":-0.16,"variacao_pct":-7.96,"total":3.86,"participacao_total_pct":0.02},{"cliente":"4185917","marco":0.78,"abril":3.04,"variacao":2.26,"variacao_pct":289.74,"total":3.82,"participacao_total_pct":0.02},{"cliente":"255797","marco":1.04,"abril":2.58,"variacao":1.54,"variacao_pct":148.08,"total":3.62,"participacao_total_pct":0.02},{"cliente":"2417673","marco":1.17,"abril":2.39,"variacao":1.22,"variacao_pct":104.27,"total":3.56,"participacao_total_pct":0.02},{"cliente":"18434737","marco":1.78,"abril":1.63,"variacao":-0.15,"variacao_pct":-8.43,"total":3.41,"participacao_total_pct":0.02},{"cliente":"5553600","marco":3.26,"abril":0.0,"variacao":-3.26,"variacao_pct":-100.0,"total":3.26,"participacao_total_pct":0.02},{"cliente":"2498225","marco":1.68,"abril":1.54,"variacao":-0.14,"variacao_pct":-8.33,"total":3.22,"participacao_total_pct":0.02},{"cliente":"485051","marco":1.66,"abril":1.52,"variacao":-0.14,"variacao_pct":-8.43,"total":3.18,"participacao_total_pct":0.02},{"cliente":"11831968","marco":1.51,"abril":1.42,"variacao":-0.09,"variacao_pct":-5.96,"total":2.93,"participacao_total_pct":0.01},{"cliente":"16766241","marco":0.0,"abril":2.85,"variacao":2.85,"variacao_pct":null,"total":2.85,"participacao_total_pct":0.01},{"cliente":"2881648","marco":1.48,"abril":1.36,"variacao":-0.12,"variacao_pct":-8.11,"total":2.84,"participacao_total_pct":0.01},{"cliente":"395314","marco":0.2,"abril":2.52,"variacao":2.32,"variacao_pct":1160.0,"total":2.72,"participacao_total_pct":0.01},{"cliente":"11524954","marco":1.36,"abril":1.26,"variacao":-0.1,"variacao_pct":-7.35,"total":2.62,"participacao_total_pct":0.01},{"cliente":"11714632","marco":1.27,"abril":1.19,"variacao":-0.08,"variacao_pct":-6.3,"total":2.46,"participacao_total_pct":0.01},{"cliente":"12686766","marco":1.27,"abril":1.17,"variacao":-0.1,"variacao_pct":-7.87,"total":2.44,"participacao_total_pct":0.01},{"cliente":"16605786","marco":1.25,"abril":1.14,"variacao":-0.11,"variacao_pct":-8.8,"total":2.39,"participacao_total_pct":0.01},{"cliente":"18030286","marco":0.97,"abril":1.39,"variacao":0.42,"variacao_pct":43.3,"total":2.36,"participacao_total_pct":0.01},{"cliente":"14268999","marco":1.22,"abril":1.12,"variacao":-0.1,"variacao_pct":-8.2,"total":2.34,"participacao_total_pct":0.01},{"cliente":"4865200","marco":0.0,"abril":2.33,"variacao":2.33,"variacao_pct":null,"total":2.33,"participacao_total_pct":0.01},{"cliente":"2641094","marco":0.0,"abril":2.33,"variacao":2.33,"variacao_pct":null,"total":2.33,"participacao_total_pct":0.01},{"cliente":"2944967","marco":0.0,"abril":2.33,"variacao":2.33,"variacao_pct":null,"total":2.33,"participacao_total_pct":0.01},{"cliente":"16608460","marco":0.0,"abril":2.33,"variacao":2.33,"variacao_pct":null,"total":2.33,"participacao_total_pct":0.01},{"cliente":"2329857","marco":1.2,"abril":1.1,"variacao":-0.1,"variacao_pct":-8.33,"total":2.3,"participacao_total_pct":0.01},{"cliente":"14349003","marco":1.19,"abril":1.09,"variacao":-0.1,"variacao_pct":-8.4,"total":2.28,"participacao_total_pct":0.01},{"cliente":"2035096","marco":1.09,"abril":1.0,"variacao":-0.09,"variacao_pct":-8.26,"total":2.09,"participacao_total_pct":0.01},{"cliente":"15538915","marco":0.8,"abril":1.19,"variacao":0.39,"variacao_pct":48.75,"total":1.99,"participacao_total_pct":0.01},{"cliente":"2341302","marco":0.94,"abril":0.87,"variacao":-0.07,"variacao_pct":-7.45,"total":1.81,"participacao_total_pct":0.01},{"cliente":"18824092","marco":0.87,"abril":0.8,"variacao":-0.07,"variacao_pct":-8.05,"total":1.67,"participacao_total_pct":0.01},{"cliente":"2137429","marco":0.86,"abril":0.8,"variacao":-0.06,"variacao_pct":-6.98,"total":1.66,"participacao_total_pct":0.01},{"cliente":"3534418","marco":0.81,"abril":0.74,"variacao":-0.07,"variacao_pct":-8.64,"total":1.55,"participacao_total_pct":0.01},{"cliente":"9204598","marco":0.0,"abril":1.4,"variacao":1.4,"variacao_pct":null,"total":1.4,"participacao_total_pct":0.01},{"cliente":"13238918","marco":0.7,"abril":0.63,"variacao":-0.07,"variacao_pct":-10.0,"total":1.33,"participacao_total_pct":0.01},{"cliente":"2324488","marco":0.58,"abril":0.53,"variacao":-0.05,"variacao_pct":-8.62,"total":1.11,"participacao_total_pct":0.01},{"cliente":"2785910","marco":0.43,"abril":0.67,"variacao":0.24,"variacao_pct":55.81,"total":1.1,"participacao_total_pct":0.01},{"cliente":"4336596","marco":0.55,"abril":0.51,"variacao":-0.04,"variacao_pct":-7.27,"total":1.06,"participacao_total_pct":0.01},{"cliente":"14534045","marco":0.56,"abril":0.5,"variacao":-0.06,"variacao_pct":-10.71,"total":1.06,"participacao_total_pct":0.01},{"cliente":"2146114","marco":0.55,"abril":0.51,"variacao":-0.04,"variacao_pct":-7.27,"total":1.06,"participacao_total_pct":0.01},{"cliente":"3691528","marco":0.9,"abril":0.15,"variacao":-0.75,"variacao_pct":-83.33,"total":1.05,"participacao_total_pct":0.01},{"cliente":"4584421","marco":0.53,"abril":0.51,"variacao":-0.02,"variacao_pct":-3.77,"total":1.04,"participacao_total_pct":0.0},{"cliente":"3978056","marco":0.51,"abril":0.53,"variacao":0.02,"variacao_pct":3.92,"total":1.04,"participacao_total_pct":0.0},{"cliente":"3162617","marco":0.54,"abril":0.49,"variacao":-0.05,"variacao_pct":-9.26,"total":1.03,"participacao_total_pct":0.0},{"cliente":"18896305","marco":0.53,"abril":0.48,"variacao":-0.05,"variacao_pct":-9.43,"total":1.01,"participacao_total_pct":0.0},{"cliente":"2468485","marco":0.52,"abril":0.48,"variacao":-0.04,"variacao_pct":-7.69,"total":1.0,"participacao_total_pct":0.0},{"cliente":"4191694","marco":0.5,"abril":0.48,"variacao":-0.02,"variacao_pct":-4.0,"total":0.98,"participacao_total_pct":0.0},{"cliente":"4848605","marco":0.93,"abril":0.0,"variacao":-0.93,"variacao_pct":-100.0,"total":0.93,"participacao_total_pct":0.0},{"cliente":"3646522","marco":0.93,"abril":0.0,"variacao":-0.93,"variacao_pct":-100.0,"total":0.93,"participacao_total_pct":0.0},{"cliente":"2866354","marco":0.44,"abril":0.41,"variacao":-0.03,"variacao_pct":-6.82,"total":0.85,"participacao_total_pct":0.0},{"cliente":"17582753","marco":0.34,"abril":0.28,"variacao":-0.06,"variacao_pct":-17.65,"total":0.62,"participacao_total_pct":0.0},{"cliente":"529237","marco":0.29,"abril":0.26,"variacao":-0.03,"variacao_pct":-10.34,"total":0.55,"participacao_total_pct":0.0},{"cliente":"16108245","marco":0.26,"abril":0.24,"variacao":-0.02,"variacao_pct":-7.69,"total":0.5,"participacao_total_pct":0.0},{"cliente":"5147427","marco":0.24,"abril":0.22,"variacao":-0.02,"variacao_pct":-8.33,"total":0.46,"participacao_total_pct":0.0},{"cliente":"18151364","marco":0.23,"abril":0.21,"variacao":-0.02,"variacao_pct":-8.7,"total":0.44,"participacao_total_pct":0.0},{"cliente":"15966114","marco":0.23,"abril":0.21,"variacao":-0.02,"variacao_pct":-8.7,"total":0.44,"participacao_total_pct":0.0},{"cliente":"15784269","marco":0.23,"abril":0.21,"variacao":-0.02,"variacao_pct":-8.7,"total":0.44,"participacao_total_pct":0.0},{"cliente":"3666178","marco":0.21,"abril":0.2,"variacao":-0.01,"variacao_pct":-4.76,"total":0.41,"participacao_total_pct":0.0},{"cliente":"18292687","marco":0.16,"abril":0.14,"variacao":-0.02,"variacao_pct":-12.5,"total":0.3,"participacao_total_pct":0.0},{"cliente":"2582695","marco":0.23,"abril":0.0,"variacao":-0.23,"variacao_pct":-100.0,"total":0.23,"participacao_total_pct":0.0},{"cliente":"5561629","marco":0.0,"abril":0.2,"variacao":0.2,"variacao_pct":null,"total":0.2,"participacao_total_pct":0.0},{"cliente":"3189935","marco":0.08,"abril":0.08,"variacao":0.0,"variacao_pct":0.0,"total":0.16,"participacao_total_pct":0.0},{"cliente":"4510366","marco":0.04,"abril":0.04,"variacao":0.0,"variacao_pct":0.0,"total":0.08,"participacao_total_pct":0.0},{"cliente":"4445502","marco":0.05,"abril":0.0,"variacao":-0.05,"variacao_pct":-100.0,"total":0.05,"participacao_total_pct":0.0},{"cliente":"5143254","marco":0.01,"abril":0.04,"variacao":0.03,"variacao_pct":300.0,"total":0.05,"participacao_total_pct":0.0},{"cliente":"2360027","marco":0.04,"abril":0.0,"variacao":-0.04,"variacao_pct":-100.0,"total":0.04,"participacao_total_pct":0.0},{"cliente":"15527451","marco":0.03,"abril":0.0,"variacao":-0.03,"variacao_pct":-100.0,"total":0.03,"participacao_total_pct":0.0},{"cliente":"565657","marco":0.03,"abril":0.0,"variacao":-0.03,"variacao_pct":-100.0,"total":0.03,"participacao_total_pct":0.0},{"cliente":"7285360","marco":0.02,"abril":0.0,"variacao":-0.02,"variacao_pct":-100.0,"total":0.02,"participacao_total_pct":0.0},{"cliente":"2046314","marco":0.01,"abril":0.01,"variacao":0.0,"variacao_pct":0.0,"total":0.02,"participacao_total_pct":0.0},{"cliente":"496951","marco":0.01,"abril":0.01,"variacao":0.0,"variacao_pct":0.0,"total":0.02,"participacao_total_pct":0.0},{"cliente":"499225","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"3149013","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"2391549","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"3987550","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"12841570","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"363853","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"289941","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"4158122","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"2336739","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"cliente":"390561","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0}],"products":[{"produto":"Fee Fixo","marco":2253.23,"abril":2017.38,"variacao":-235.85,"variacao_pct":-10.47,"total":4270.61,"participacao_total_pct":20.49},{"produto":"Mesa","marco":1940.94,"abril":1445.08,"variacao":-495.86,"variacao_pct":-25.55,"total":3386.02,"participacao_total_pct":16.25},{"produto":"BTC - Receita Tomador","marco":767.69,"abril":781.47,"variacao":13.78,"variacao_pct":1.79,"total":1549.16,"participacao_total_pct":7.43},{"produto":"Exceção RV","marco":822.51,"abril":712.17,"variacao":-110.34,"variacao_pct":-13.42,"total":1534.68,"participacao_total_pct":7.36},{"produto":"USD","marco":556.12,"abril":820.71,"variacao":264.59,"variacao_pct":47.58,"total":1376.83,"participacao_total_pct":6.61},{"produto":"AZ Quest Valore FIRF CP","marco":438.96,"abril":330.79,"variacao":-108.17,"variacao_pct":-24.64,"total":769.75,"participacao_total_pct":3.69},{"produto":"BTC - Receita Doador","marco":152.32,"abril":246.43,"variacao":94.11,"variacao_pct":61.78,"total":398.75,"participacao_total_pct":1.91},{"produto":"CDB PRE DU CDB426AM9AB","marco":0.0,"abril":387.54,"variacao":387.54,"variacao_pct":null,"total":387.54,"participacao_total_pct":1.86},{"produto":"CDB FLU CDB825CNV4L","marco":332.94,"abril":0.0,"variacao":-332.94,"variacao_pct":-100.0,"total":332.94,"participacao_total_pct":1.6},{"produto":"Real Investor 100 XP Seg Ad FICFIA RL","marco":200.9,"abril":64.56,"variacao":-136.34,"variacao_pct":-67.86,"total":265.46,"participacao_total_pct":1.27},{"produto":"CDB FLU CDB121JQB2J","marco":244.47,"abril":0.0,"variacao":-244.47,"variacao_pct":-100.0,"total":244.47,"participacao_total_pct":1.17},{"produto":"Fund","marco":223.28,"abril":0.0,"variacao":-223.28,"variacao_pct":-100.0,"total":223.28,"participacao_total_pct":1.07},{"produto":"CDB PRE DU CDB426DYV0J","marco":0.0,"abril":217.33,"variacao":217.33,"variacao_pct":null,"total":217.33,"participacao_total_pct":1.04},{"produto":"NTN-B 760198","marco":83.25,"abril":128.62,"variacao":45.37,"variacao_pct":54.5,"total":211.87,"participacao_total_pct":1.02},{"produto":"Real Investor FIC de FIF em Ações RL","marco":102.4,"abril":93.93,"variacao":-8.47,"variacao_pct":-8.27,"total":196.33,"participacao_total_pct":0.94},{"produto":"Sparta Top Advisory FIC FIF RF CP LP RL","marco":99.64,"abril":91.43,"variacao":-8.21,"variacao_pct":-8.24,"total":191.07,"participacao_total_pct":0.92},{"produto":"ARX Denali XP Seg Prev FIC FIRF CP RL","marco":99.33,"abril":87.06,"variacao":-12.27,"variacao_pct":-12.35,"total":186.39,"participacao_total_pct":0.89},{"produto":"Valora CRA FI Agro","marco":185.02,"abril":0.0,"variacao":-185.02,"variacao_pct":-100.0,"total":185.02,"participacao_total_pct":0.89},{"produto":"Kinea Alpes Prev XP Seg MM CP FICFI RL","marco":133.06,"abril":42.45,"variacao":-90.61,"variacao_pct":-68.1,"total":175.51,"participacao_total_pct":0.84},{"produto":"CDB FLU CDB426CWG7I","marco":0.0,"abril":164.35,"variacao":164.35,"variacao_pct":null,"total":164.35,"participacao_total_pct":0.79},{"produto":"CDB FLU CDB426AM99H","marco":0.0,"abril":156.87,"variacao":156.87,"variacao_pct":null,"total":156.87,"participacao_total_pct":0.75},{"produto":"Genoa Capital Cruise Prev XP Seg FIC FIM","marco":76.16,"abril":68.59,"variacao":-7.57,"variacao_pct":-9.94,"total":144.75,"participacao_total_pct":0.69},{"produto":"Dahlia Total Return Advisory FIC FIF Multi RL","marco":70.19,"abril":63.52,"variacao":-6.67,"variacao_pct":-9.5,"total":133.71,"participacao_total_pct":0.64},{"produto":"Trade Push","marco":66.5,"abril":66.5,"variacao":0.0,"variacao_pct":0.0,"total":133.0,"participacao_total_pct":0.64},{"produto":"Real Investor 100 Xp Seg Ad Ficfia","marco":0.0,"abril":120.28,"variacao":120.28,"variacao_pct":null,"total":120.28,"participacao_total_pct":0.58},{"produto":"AZ Quest Top Long Biased FIC FIF Ações","marco":58.7,"abril":55.96,"variacao":-2.74,"variacao_pct":-4.67,"total":114.66,"participacao_total_pct":0.55},{"produto":"CDB FLU CDB426DYVAS","marco":0.0,"abril":112.88,"variacao":112.88,"variacao_pct":null,"total":112.88,"participacao_total_pct":0.54},{"produto":"Crédito Colateralizado","marco":54.27,"abril":53.08,"variacao":-1.19,"variacao_pct":-2.19,"total":107.35,"participacao_total_pct":0.52},{"produto":"CDB FLU CDB625COJDD","marco":101.64,"abril":0.0,"variacao":-101.64,"variacao_pct":-100.0,"total":101.64,"participacao_total_pct":0.49},{"produto":"CDB FLU CDB426DYQDT","marco":0.0,"abril":100.45,"variacao":100.45,"variacao_pct":null,"total":100.45,"participacao_total_pct":0.48},{"produto":"BNP Paribas Match FIF RF CP RL","marco":49.74,"abril":47.33,"variacao":-2.41,"variacao_pct":-4.85,"total":97.07,"participacao_total_pct":0.47},{"produto":"CDB FLU CDB4266OOT4","marco":0.0,"abril":93.95,"variacao":93.95,"variacao_pct":null,"total":93.95,"participacao_total_pct":0.45},{"produto":"Forpus Ações FIC FIF em Ações RL","marco":47.67,"abril":45.62,"variacao":-2.05,"variacao_pct":-4.3,"total":93.29,"participacao_total_pct":0.45},{"produto":"Alaska Black 100 Advisory XP Seg Prev FIC FIM sem pfee","marco":45.93,"abril":43.38,"variacao":-2.55,"variacao_pct":-5.55,"total":89.31,"participacao_total_pct":0.43},{"produto":"Western Asset Crédito Bancário Plus FIF RF CP RL","marco":41.03,"abril":42.24,"variacao":1.21,"variacao_pct":2.95,"total":83.27,"participacao_total_pct":0.4},{"produto":"JGP Crédito Prev Advisory XP Seg FIC RF CP","marco":41.91,"abril":38.37,"variacao":-3.54,"variacao_pct":-8.45,"total":80.28,"participacao_total_pct":0.39},{"produto":"Kinea Alpes Prev Xp Seg Mm Cp Ficfi","marco":0.0,"abril":79.2,"variacao":79.2,"variacao_pct":null,"total":79.2,"participacao_total_pct":0.38},{"produto":"Tarpon GT FIF FIA","marco":41.63,"abril":37.17,"variacao":-4.46,"variacao_pct":-10.71,"total":78.8,"participacao_total_pct":0.38},{"produto":"Sparta Prev Advisory XP Seg FIC RF CP RL","marco":56.63,"abril":18.09,"variacao":-38.54,"variacao_pct":-68.06,"total":74.72,"participacao_total_pct":0.36},{"produto":"AZQA11 - AZ Quest Luna - FIAgro","marco":10.46,"abril":63.98,"variacao":53.52,"variacao_pct":511.66,"total":74.44,"participacao_total_pct":0.36},{"produto":"Absolute Atenas Advisory FIC FIF RF CP RL","marco":38.26,"abril":35.12,"variacao":-3.14,"variacao_pct":-8.21,"total":73.38,"participacao_total_pct":0.35},{"produto":"Ibiuna Hedge ST Advisory FIF CIC Multimercado RL","marco":38.75,"abril":34.49,"variacao":-4.26,"variacao_pct":-10.99,"total":73.24,"participacao_total_pct":0.35},{"produto":"Mapfre Confianza FIF RF Referenciado DI CP RL","marco":37.91,"abril":34.73,"variacao":-3.18,"variacao_pct":-8.39,"total":72.64,"participacao_total_pct":0.35},{"produto":"XP Macro FIM RL","marco":37.49,"abril":34.22,"variacao":-3.27,"variacao_pct":-8.72,"total":71.71,"participacao_total_pct":0.34},{"produto":"AZQI11 - AZ Quest Infra Yield FIP IE","marco":31.27,"abril":28.42,"variacao":-2.85,"variacao_pct":-9.11,"total":59.69,"participacao_total_pct":0.29},{"produto":"Logos Total Return FIF em Cotas de FIM","marco":28.95,"abril":30.33,"variacao":1.38,"variacao_pct":4.77,"total":59.28,"participacao_total_pct":0.28},{"produto":"Alaska Institucional Long Only FIF em Ações RL","marco":32.22,"abril":26.29,"variacao":-5.93,"variacao_pct":-18.4,"total":58.51,"participacao_total_pct":0.28},{"produto":"Sports Media Futebol Brasileiro - Classe A - Advisory FIP","marco":29.86,"abril":27.14,"variacao":-2.72,"variacao_pct":-9.11,"total":57.0,"participacao_total_pct":0.27},{"produto":"Western Asset Total Credit Advisory FIC de FIF RF CP","marco":30.31,"abril":25.27,"variacao":-5.04,"variacao_pct":-16.63,"total":55.58,"participacao_total_pct":0.27},{"produto":"CDB FLU CDB4265BT5D","marco":0.0,"abril":54.4,"variacao":54.4,"variacao_pct":null,"total":54.4,"participacao_total_pct":0.26},{"produto":"Vinci Capital Partners IV - Classe A - Advisory FIP Multiest","marco":28.2,"abril":25.63,"variacao":-2.57,"variacao_pct":-9.11,"total":53.83,"participacao_total_pct":0.26},{"produto":"XP Seg Superprev 2 FIM","marco":27.96,"abril":25.87,"variacao":-2.09,"variacao_pct":-7.47,"total":53.83,"participacao_total_pct":0.26},{"produto":"XPHF11 - XP Hedge Fund","marco":27.37,"abril":25.09,"variacao":-2.28,"variacao_pct":-8.33,"total":52.46,"participacao_total_pct":0.25},{"produto":"Absolute Vertex XP Seg Prev FIC FIM","marco":25.82,"abril":23.94,"variacao":-1.88,"variacao_pct":-7.28,"total":49.76,"participacao_total_pct":0.24},{"produto":"Absolute Creta Advisory FIF FIRF","marco":30.01,"abril":18.63,"variacao":-11.38,"variacao_pct":-37.92,"total":48.64,"participacao_total_pct":0.23},{"produto":"Trigono Horizon Microcap FIF em Cotas de FIA","marco":24.48,"abril":23.19,"variacao":-1.29,"variacao_pct":-5.27,"total":47.67,"participacao_total_pct":0.23},{"produto":"XP Balanceado Fundo Mútuo de Privatização - FGTS Carteira Livre RL","marco":23.24,"abril":21.87,"variacao":-1.37,"variacao_pct":-5.9,"total":45.11,"participacao_total_pct":0.22},{"produto":"Absolute Vertex Advisory FIC FIF Multimercado RL","marco":23.3,"abril":21.61,"variacao":-1.69,"variacao_pct":-7.25,"total":44.91,"participacao_total_pct":0.22},{"produto":"Compass Credit Selection FIC de FIF RF CP LP RL","marco":21.59,"abril":19.93,"variacao":-1.66,"variacao_pct":-7.69,"total":41.52,"participacao_total_pct":0.2},{"produto":"AZ Quest Luce Advisory Prev XP Seg FICFIRF CP","marco":21.01,"abril":19.19,"variacao":-1.82,"variacao_pct":-8.66,"total":40.2,"participacao_total_pct":0.19},{"produto":"HB","marco":25.61,"abril":13.96,"variacao":-11.65,"variacao_pct":-45.49,"total":39.57,"participacao_total_pct":0.19},{"produto":"Kapitalo Kappa Advisory FIF em Cotas de FIM","marco":39.34,"abril":0.0,"variacao":-39.34,"variacao_pct":-100.0,"total":39.34,"participacao_total_pct":0.19},{"produto":"MAG FIRF Referenciado DI Premium CP","marco":20.07,"abril":18.72,"variacao":-1.35,"variacao_pct":-6.73,"total":38.79,"participacao_total_pct":0.19},{"produto":"Arx Infra Renda CDI FI Incentivado Infraestrutura RF CP RL","marco":15.97,"abril":21.36,"variacao":5.39,"variacao_pct":33.75,"total":37.33,"participacao_total_pct":0.18},{"produto":"CDB FLU CDB426AM7MK","marco":0.0,"abril":37.01,"variacao":37.01,"variacao_pct":null,"total":37.01,"participacao_total_pct":0.18},{"produto":"Sparta Prev Advisory Xp Seg Fic Rf Cp Rl","marco":0.0,"abril":36.32,"variacao":36.32,"variacao_pct":null,"total":36.32,"participacao_total_pct":0.17},{"produto":"Legacy Capital Advisory FIC FIM RL","marco":25.23,"abril":9.04,"variacao":-16.19,"variacao_pct":-64.17,"total":34.27,"participacao_total_pct":0.16},{"produto":"VGIE11 - Valora Infra Dívida FIP IE","marco":17.79,"abril":16.29,"variacao":-1.5,"variacao_pct":-8.43,"total":34.08,"participacao_total_pct":0.16},{"produto":"SPX Nimitz Gripen Advisory FIC FIM","marco":17.81,"abril":16.08,"variacao":-1.73,"variacao_pct":-9.71,"total":33.89,"participacao_total_pct":0.16},{"produto":"Genoa Capital Radar Advisory CIC Multimercado RL","marco":15.09,"abril":13.76,"variacao":-1.33,"variacao_pct":-8.81,"total":28.85,"participacao_total_pct":0.14},{"produto":"Sem produto","marco":28.65,"abril":0.0,"variacao":-28.65,"variacao_pct":-100.0,"total":28.65,"participacao_total_pct":0.14},{"produto":"Az Quest Altro Prev XP Seg FIC FIM CP","marco":14.6,"abril":13.3,"variacao":-1.3,"variacao_pct":-8.9,"total":27.9,"participacao_total_pct":0.13},{"produto":"Legacy Capital Prev Advisory XP Seg FIC FIM","marco":14.49,"abril":13.29,"variacao":-1.2,"variacao_pct":-8.28,"total":27.78,"participacao_total_pct":0.13},{"produto":"XP Private Equity II - Classe A - FIP Multiestratégia","marco":14.1,"abril":12.82,"variacao":-1.28,"variacao_pct":-9.08,"total":26.92,"participacao_total_pct":0.13},{"produto":"Itaú High Yield II Prev XP Seg FIM CP","marco":19.19,"abril":6.13,"variacao":-13.06,"variacao_pct":-68.06,"total":25.32,"participacao_total_pct":0.12},{"produto":"Sparta Top FIC FIF RF CP LP - Resp Limitada","marco":13.96,"abril":10.65,"variacao":-3.31,"variacao_pct":-23.71,"total":24.61,"participacao_total_pct":0.12},{"produto":"Iridium Apollo Advisory XP Seg FIC FIRF CP RL","marco":18.01,"abril":5.78,"variacao":-12.23,"variacao_pct":-67.91,"total":23.79,"participacao_total_pct":0.11},{"produto":"Ibiuna Credit Debêntures Incentivadas Máster FI-Infra RF RL","marco":11.97,"abril":11.49,"variacao":-0.48,"variacao_pct":-4.01,"total":23.46,"participacao_total_pct":0.11},{"produto":"Forpus 100 XP Seg Prev FICFIA","marco":11.3,"abril":10.6,"variacao":-0.7,"variacao_pct":-6.19,"total":21.9,"participacao_total_pct":0.11},{"produto":"Absolute Alpha Global Advisory FIC de FIF Multimercado RL","marco":9.12,"abril":11.21,"variacao":2.09,"variacao_pct":22.92,"total":20.33,"participacao_total_pct":0.1},{"produto":"Selection RF Light FIC FIRF CP LP","marco":10.46,"abril":8.62,"variacao":-1.84,"variacao_pct":-17.59,"total":19.08,"participacao_total_pct":0.09},{"produto":"Kapitalo K10 Global Prev XP Seg Advisory FIC FIM RL","marco":14.33,"abril":4.63,"variacao":-9.7,"variacao_pct":-67.69,"total":18.96,"participacao_total_pct":0.09},{"produto":"Valora Vanguard FIC de FIDC RL","marco":7.55,"abril":11.27,"variacao":3.72,"variacao_pct":49.27,"total":18.82,"participacao_total_pct":0.09},{"produto":"TGRE11 - TG Real Estate","marco":9.05,"abril":9.12,"variacao":0.07,"variacao_pct":0.77,"total":18.17,"participacao_total_pct":0.09},{"produto":"Kinea Prev Atlas XP Seg FIC FIM","marco":9.45,"abril":8.7,"variacao":-0.75,"variacao_pct":-7.94,"total":18.15,"participacao_total_pct":0.09},{"produto":"AZ Quest Low Vol FIF Multimercado RL","marco":9.4,"abril":8.64,"variacao":-0.76,"variacao_pct":-8.09,"total":18.04,"participacao_total_pct":0.09},{"produto":"Trend NTN-B 2035 XP Seg Prev FIC FIRF RL","marco":11.96,"abril":3.86,"variacao":-8.1,"variacao_pct":-67.73,"total":15.82,"participacao_total_pct":0.08},{"produto":"XP Debêntures Incentivadas CDI CP FIF Incentivado de Investimento em Infra RF RL","marco":6.91,"abril":8.79,"variacao":1.88,"variacao_pct":27.21,"total":15.7,"participacao_total_pct":0.08},{"produto":"Guepardo XP Seg Prev FIC FIM","marco":8.08,"abril":7.57,"variacao":-0.51,"variacao_pct":-6.31,"total":15.65,"participacao_total_pct":0.08},{"produto":"Claritas Advisory XP Seg Prev FIE FIC FIM","marco":8.08,"abril":7.41,"variacao":-0.67,"variacao_pct":-8.29,"total":15.49,"participacao_total_pct":0.07},{"produto":"HEDGE BRASIL SHOPPING FII RL","marco":0.0,"abril":14.87,"variacao":14.87,"variacao_pct":null,"total":14.87,"participacao_total_pct":0.07},{"produto":"Polo Norte I LS FIC FIF Multimercado RL","marco":7.65,"abril":7.04,"variacao":-0.61,"variacao_pct":-7.97,"total":14.69,"participacao_total_pct":0.07},{"produto":"KINEA Infra FIF FI Infra RL","marco":14.34,"abril":0.0,"variacao":-14.34,"variacao_pct":-100.0,"total":14.34,"participacao_total_pct":0.07},{"produto":"Trend Ouro Dólar FIF Multi RL","marco":7.7,"abril":6.53,"variacao":-1.17,"variacao_pct":-15.19,"total":14.23,"participacao_total_pct":0.07},{"produto":"XP Investor 30 FIC FIA RL","marco":7.24,"abril":6.87,"variacao":-0.37,"variacao_pct":-5.11,"total":14.11,"participacao_total_pct":0.07},{"produto":"Franklin Valor e Liquidez Long Bias Prev FIC FIM","marco":7.1,"abril":6.56,"variacao":-0.54,"variacao_pct":-7.61,"total":13.66,"participacao_total_pct":0.07},{"produto":"Bahia AM Maraú Advisory FIF CIC Multimercado RL","marco":13.2,"abril":0.22,"variacao":-12.98,"variacao_pct":-98.33,"total":13.42,"participacao_total_pct":0.06},{"produto":"BNP Paribas Rubi FIF RF CP RL","marco":6.42,"abril":6.79,"variacao":0.37,"variacao_pct":5.76,"total":13.21,"participacao_total_pct":0.06},{"produto":"Occam Institucional FIC FIF Multi II RL","marco":6.77,"abril":6.21,"variacao":-0.56,"variacao_pct":-8.27,"total":12.98,"participacao_total_pct":0.06},{"produto":"Trend Pós-Fixado XP Seg Prev FIC FIRF","marco":6.75,"abril":6.19,"variacao":-0.56,"variacao_pct":-8.3,"total":12.94,"participacao_total_pct":0.06},{"produto":"ARX Denali Icatu Prev FIC FIRF CP","marco":12.36,"abril":0.06,"variacao":-12.3,"variacao_pct":-99.51,"total":12.42,"participacao_total_pct":0.06},{"produto":"Capitânia Infra Renda 90 Incentivado Infraestrutura RF CP","marco":4.37,"abril":7.83,"variacao":3.46,"variacao_pct":79.18,"total":12.2,"participacao_total_pct":0.06},{"produto":"CDB FLU CDBB25A7WFZ","marco":11.9,"abril":0.0,"variacao":-11.9,"variacao_pct":-100.0,"total":11.9,"participacao_total_pct":0.06},{"produto":"Itau Hy Ii Fic Fim Cp","marco":0.0,"abril":11.25,"variacao":11.25,"variacao_pct":null,"total":11.25,"participacao_total_pct":0.05},{"produto":"XP Debêntures Incentivadas IMAB CP Incentivado Infra RF RL","marco":5.85,"abril":5.33,"variacao":-0.52,"variacao_pct":-8.89,"total":11.18,"participacao_total_pct":0.05},{"produto":"LCD FLU 25H02179111","marco":11.12,"abril":0.0,"variacao":-11.12,"variacao_pct":-100.0,"total":11.12,"participacao_total_pct":0.05},{"produto":"Real Investor 70 XP Seg Advisory FIC FIA","marco":8.38,"abril":2.68,"variacao":-5.7,"variacao_pct":-68.02,"total":11.06,"participacao_total_pct":0.05},{"produto":"XP Referenciado FIF RF Referenciado DI CP RL","marco":5.72,"abril":5.27,"variacao":-0.45,"variacao_pct":-7.87,"total":10.99,"participacao_total_pct":0.05},{"produto":"Zeno Global Dólar Advisory FIC de Ações RL","marco":6.16,"abril":4.68,"variacao":-1.48,"variacao_pct":-24.03,"total":10.84,"participacao_total_pct":0.05},{"produto":"Iridium Apollo Advisory Xp Seg Fic Firf Cp Rl","marco":0.0,"abril":10.78,"variacao":10.78,"variacao_pct":null,"total":10.78,"participacao_total_pct":0.05},{"produto":"LCA 25E03479686","marco":0.0,"abril":10.66,"variacao":10.66,"variacao_pct":null,"total":10.66,"participacao_total_pct":0.05},{"produto":"Vinland Ativo Advisory FIF CIC RF LP - Resp Limitada","marco":5.54,"abril":5.08,"variacao":-0.46,"variacao_pct":-8.3,"total":10.62,"participacao_total_pct":0.05},{"produto":"SulAmérica Crédito Ativo FIRF CP LP","marco":5.52,"abril":5.06,"variacao":-0.46,"variacao_pct":-8.33,"total":10.58,"participacao_total_pct":0.05},{"produto":"Kapitalo K10 Advisory FIF em Cotas de FIM","marco":5.38,"abril":5.02,"variacao":-0.36,"variacao_pct":-6.69,"total":10.4,"participacao_total_pct":0.05},{"produto":"Trend Ouro FIF Multi RL","marco":5.44,"abril":4.79,"variacao":-0.65,"variacao_pct":-11.95,"total":10.23,"participacao_total_pct":0.05},{"produto":"XP Corporate Light FIRF CP LP","marco":5.24,"abril":4.81,"variacao":-0.43,"variacao_pct":-8.21,"total":10.05,"participacao_total_pct":0.05},{"produto":"Ibiuna Hedge FIF FIM RL","marco":5.26,"abril":4.77,"variacao":-0.49,"variacao_pct":-9.32,"total":10.03,"participacao_total_pct":0.05},{"produto":"Vinland Macro IQ XP Seg Prev FIC FIM RL","marco":9.98,"abril":0.0,"variacao":-9.98,"variacao_pct":-100.0,"total":9.98,"participacao_total_pct":0.05},{"produto":"Arx Vinson Advisory FIC de FIF RF CP RL","marco":6.08,"abril":3.43,"variacao":-2.65,"variacao_pct":-43.59,"total":9.51,"participacao_total_pct":0.05},{"produto":"LCA PRE 26D06635548","marco":0.0,"abril":9.19,"variacao":9.19,"variacao_pct":null,"total":9.19,"participacao_total_pct":0.04},{"produto":"Ace Capital Prev IQ XP Seg FIC FIM","marco":8.99,"abril":0.0,"variacao":-8.99,"variacao_pct":-100.0,"total":8.99,"participacao_total_pct":0.04},{"produto":"Kapitalo K10 Global Prev Xp Seg Advisory Fic Fim Rl","marco":0.0,"abril":8.83,"variacao":8.83,"variacao_pct":null,"total":8.83,"participacao_total_pct":0.04},{"produto":"Pimco Global Financials Credit FIC de FIF Multimercado IE LP RL","marco":4.5,"abril":4.13,"variacao":-0.37,"variacao_pct":-8.22,"total":8.63,"participacao_total_pct":0.04},{"produto":"Real Investor FIC de FIF Multimercado RL","marco":4.55,"abril":4.05,"variacao":-0.5,"variacao_pct":-10.99,"total":8.6,"participacao_total_pct":0.04},{"produto":"CDB FLU CDB32583IHM","marco":8.45,"abril":0.0,"variacao":-8.45,"variacao_pct":-100.0,"total":8.45,"participacao_total_pct":0.04},{"produto":"Hashdex Bitcoin FIM RL","marco":4.37,"abril":4.02,"variacao":-0.35,"variacao_pct":-8.01,"total":8.39,"participacao_total_pct":0.04},{"produto":"XP Icatu Horizonte Prev FIC FIRF","marco":4.33,"abril":4.03,"variacao":-0.3,"variacao_pct":-6.93,"total":8.36,"participacao_total_pct":0.04},{"produto":"Arx Denali Advisory FIC de FIF RF CP RL","marco":4.51,"abril":3.81,"variacao":-0.7,"variacao_pct":-15.52,"total":8.32,"participacao_total_pct":0.04},{"produto":"Schroder Top Credit Advisory XP Seg Prev FIC FIRF CP RL","marco":8.3,"abril":0.0,"variacao":-8.3,"variacao_pct":-100.0,"total":8.3,"participacao_total_pct":0.04},{"produto":"Trend Pós-Fixado FIC FIRF Simples RL","marco":4.27,"abril":3.99,"variacao":-0.28,"variacao_pct":-6.56,"total":8.26,"participacao_total_pct":0.04},{"produto":"SPX Lancer Plus XP Seg Prev FIC FIM","marco":4.27,"abril":3.87,"variacao":-0.4,"variacao_pct":-9.37,"total":8.14,"participacao_total_pct":0.04},{"produto":"Trend Cash CIC de Classes RF Simples RL","marco":4.15,"abril":3.86,"variacao":-0.29,"variacao_pct":-6.99,"total":8.01,"participacao_total_pct":0.04},{"produto":"Giant Zarathustra Advisory FIC de FIF Multimercado RL","marco":4.11,"abril":3.83,"variacao":-0.28,"variacao_pct":-6.81,"total":7.94,"participacao_total_pct":0.04},{"produto":"Legacy Capital Compound FIF DEB Infra CDI Ativo RF CP RL","marco":3.4,"abril":4.53,"variacao":1.13,"variacao_pct":33.24,"total":7.93,"participacao_total_pct":0.04},{"produto":"Kinea Prev XP Seg IPCA Dinâmico FICFI RF","marco":4.14,"abril":3.77,"variacao":-0.37,"variacao_pct":-8.94,"total":7.91,"participacao_total_pct":0.04},{"produto":"Inter Premium FIF RF CP LP RL","marco":3.9,"abril":3.59,"variacao":-0.31,"variacao_pct":-7.95,"total":7.49,"participacao_total_pct":0.04},{"produto":"LCD FLU 25C04008337","marco":7.46,"abril":0.0,"variacao":-7.46,"variacao_pct":-100.0,"total":7.46,"participacao_total_pct":0.04},{"produto":"Trend Ntn-B 2035 Xp Seg Prev Fic Firf","marco":0.0,"abril":7.29,"variacao":7.29,"variacao_pct":null,"total":7.29,"participacao_total_pct":0.03},{"produto":"MAG Cash 10 FIRF","marco":3.43,"abril":3.6,"variacao":0.17,"variacao_pct":4.96,"total":7.03,"participacao_total_pct":0.03},{"produto":"AZ Quest Altro Advisory FIC de FIF Multimercado CP","marco":3.59,"abril":3.27,"variacao":-0.32,"variacao_pct":-8.91,"total":6.86,"participacao_total_pct":0.03},{"produto":"Brasil Capital 100 XP Seg Advisory FIC FIA RL","marco":6.84,"abril":0.0,"variacao":-6.84,"variacao_pct":-100.0,"total":6.84,"participacao_total_pct":0.03},{"produto":"Occam Infra Ativo 30 FIC FIF RF Investimento Infra CP RL","marco":1.07,"abril":5.63,"variacao":4.56,"variacao_pct":426.17,"total":6.7,"participacao_total_pct":0.03},{"produto":"LCI PRE 26D06636335","marco":0.0,"abril":6.61,"variacao":6.61,"variacao_pct":null,"total":6.61,"participacao_total_pct":0.03},{"produto":"LCI PRE 26D05908554","marco":0.0,"abril":6.59,"variacao":6.59,"variacao_pct":null,"total":6.59,"participacao_total_pct":0.03},{"produto":"Opportunity Total FIC de FIF Multimercado","marco":3.37,"abril":3.11,"variacao":-0.26,"variacao_pct":-7.72,"total":6.48,"participacao_total_pct":0.03},{"produto":"MS Risco Dinâmico Advisory FIC FIM IE","marco":3.16,"abril":2.93,"variacao":-0.23,"variacao_pct":-7.28,"total":6.09,"participacao_total_pct":0.03},{"produto":"Tork Long Only XP Seg Prev FIC FIA FIE","marco":3.1,"abril":2.92,"variacao":-0.18,"variacao_pct":-5.81,"total":6.02,"participacao_total_pct":0.03},{"produto":"Western Asset BDR FIF","marco":3.08,"abril":2.7,"variacao":-0.38,"variacao_pct":-12.34,"total":5.78,"participacao_total_pct":0.03},{"produto":"ARX Hedge FIC Incentivado Financeiro em Infra RF RL","marco":3.04,"abril":2.73,"variacao":-0.31,"variacao_pct":-10.2,"total":5.77,"participacao_total_pct":0.03},{"produto":"CDB FLU CDB325BNWQU","marco":5.54,"abril":0.0,"variacao":-5.54,"variacao_pct":-100.0,"total":5.54,"participacao_total_pct":0.03},{"produto":"Vinland Macro Advisory FIC FIM","marco":2.88,"abril":2.65,"variacao":-0.23,"variacao_pct":-7.99,"total":5.53,"participacao_total_pct":0.03},{"produto":"LCA 25L02684263","marco":0.0,"abril":5.5,"variacao":5.5,"variacao_pct":null,"total":5.5,"participacao_total_pct":0.03},{"produto":"Guepardo Institucional FIF em Cotas FIA RL","marco":1.7,"abril":3.64,"variacao":1.94,"variacao_pct":114.12,"total":5.34,"participacao_total_pct":0.03},{"produto":"Safra Vitesse Classe de Investimento RF CP RL","marco":3.45,"abril":1.56,"variacao":-1.89,"variacao_pct":-54.78,"total":5.01,"participacao_total_pct":0.02},{"produto":"Real Investor 70 Xp Seg Advisory Prev Fif Multimercado Rl","marco":0.0,"abril":5.0,"variacao":5.0,"variacao_pct":null,"total":5.0,"participacao_total_pct":0.02},{"produto":"Vinland Crédito 10 FIC FIRF","marco":2.5,"abril":2.29,"variacao":-0.21,"variacao_pct":-8.4,"total":4.79,"participacao_total_pct":0.02},{"produto":"XP Dividendos FIA","marco":2.38,"abril":2.29,"variacao":-0.09,"variacao_pct":-3.78,"total":4.67,"participacao_total_pct":0.02},{"produto":"Occam Retorno Absoluto Advisory FIC FIF Multi - RL","marco":4.61,"abril":0.0,"variacao":-4.61,"variacao_pct":-100.0,"total":4.61,"participacao_total_pct":0.02},{"produto":"Hashdex 40 Nasdaq Crypto Index XP Seg Prev FIC FIM RL","marco":3.32,"abril":1.05,"variacao":-2.27,"variacao_pct":-68.37,"total":4.37,"participacao_total_pct":0.02},{"produto":"Polo Long Bias I FIC de FIF Multimercado RL","marco":2.27,"abril":2.08,"variacao":-0.19,"variacao_pct":-8.37,"total":4.35,"participacao_total_pct":0.02},{"produto":"SPX Seahawk Advisory FIC FIRF CP LP","marco":2.27,"abril":2.08,"variacao":-0.19,"variacao_pct":-8.37,"total":4.35,"participacao_total_pct":0.02},{"produto":"CDB FLU CDB221LDMI3","marco":4.22,"abril":0.0,"variacao":-4.22,"variacao_pct":-100.0,"total":4.22,"participacao_total_pct":0.02},{"produto":"LCA 25I04075952","marco":0.0,"abril":4.2,"variacao":4.2,"variacao_pct":null,"total":4.2,"participacao_total_pct":0.02},{"produto":"SPX Long Bias XP Seguros Prev FIC FIM RL","marco":3.06,"abril":1.0,"variacao":-2.06,"variacao_pct":-67.32,"total":4.06,"participacao_total_pct":0.02},{"produto":"Constellation Institucional Advisory FIC de Ações RL","marco":2.03,"abril":1.96,"variacao":-0.07,"variacao_pct":-3.45,"total":3.99,"participacao_total_pct":0.02},{"produto":"LCA 26A02634058","marco":0.0,"abril":3.94,"variacao":3.94,"variacao_pct":null,"total":3.94,"participacao_total_pct":0.02},{"produto":"Crédito Pessoal","marco":0.0,"abril":3.93,"variacao":3.93,"variacao_pct":null,"total":3.93,"participacao_total_pct":0.02},{"produto":"XP Bancos FIC RF Referenciada DI CP RL","marco":2.04,"abril":1.88,"variacao":-0.16,"variacao_pct":-7.84,"total":3.92,"participacao_total_pct":0.02},{"produto":"Trend Dolar FIF Cambial RL","marco":1.92,"abril":1.98,"variacao":0.06,"variacao_pct":3.13,"total":3.9,"participacao_total_pct":0.02},{"produto":"Hix XP Seg Prev FIC FIM","marco":2.93,"abril":0.96,"variacao":-1.97,"variacao_pct":-67.24,"total":3.89,"participacao_total_pct":0.02},{"produto":"Arx K2 XP Seg Prev Inflação Curta FIC FIM CP","marco":1.97,"abril":1.83,"variacao":-0.14,"variacao_pct":-7.11,"total":3.8,"participacao_total_pct":0.02},{"produto":"Kinea Chronos FIM RL - Subclasse I","marco":1.99,"abril":1.79,"variacao":-0.2,"variacao_pct":-10.05,"total":3.78,"participacao_total_pct":0.02},{"produto":"CDB FLU CDB3267BV7S","marco":3.63,"abril":0.0,"variacao":-3.63,"variacao_pct":-100.0,"total":3.63,"participacao_total_pct":0.02},{"produto":"Vinci Valorem FIM","marco":1.86,"abril":1.72,"variacao":-0.14,"variacao_pct":-7.53,"total":3.58,"participacao_total_pct":0.02},{"produto":"CDB FLU CDB3261XKK3","marco":3.54,"abril":0.0,"variacao":-3.54,"variacao_pct":-100.0,"total":3.54,"participacao_total_pct":0.02},{"produto":"LCA 25D02829945","marco":1.17,"abril":2.15,"variacao":0.98,"variacao_pct":83.76,"total":3.32,"participacao_total_pct":0.02},{"produto":"Mag Cash FIRF LP","marco":1.72,"abril":1.59,"variacao":-0.13,"variacao_pct":-7.56,"total":3.31,"participacao_total_pct":0.02},{"produto":"Verde AM LB 70 Advisory XP Seg Prev FIC FIM","marco":3.22,"abril":0.0,"variacao":-3.22,"variacao_pct":-100.0,"total":3.22,"participacao_total_pct":0.02},{"produto":"Inter Conservador Plus FIF RF LP RL","marco":1.75,"abril":1.44,"variacao":-0.31,"variacao_pct":-17.71,"total":3.19,"participacao_total_pct":0.02},{"produto":"SulAmérica Equities FIA","marco":2.07,"abril":1.09,"variacao":-0.98,"variacao_pct":-47.34,"total":3.16,"participacao_total_pct":0.02},{"produto":"BNP Paribas Sigma Institucional FIF RF RL","marco":1.62,"abril":1.49,"variacao":-0.13,"variacao_pct":-8.02,"total":3.11,"participacao_total_pct":0.01},{"produto":"Sparta Debêntures Incentivadas FIC FIF-Infra RF RL","marco":1.6,"abril":1.45,"variacao":-0.15,"variacao_pct":-9.38,"total":3.05,"participacao_total_pct":0.01},{"produto":"Kinea Andes FIF CIC RF CP LP RL - Subclasse I","marco":1.5,"abril":1.4,"variacao":-0.1,"variacao_pct":-6.67,"total":2.9,"participacao_total_pct":0.01},{"produto":"V8 Speedway Long Short FIF FIF Multimercado","marco":0.75,"abril":1.86,"variacao":1.11,"variacao_pct":148.0,"total":2.61,"participacao_total_pct":0.01},{"produto":"Jive BossaNova 90 FIDC","marco":0.0,"abril":2.57,"variacao":2.57,"variacao_pct":null,"total":2.57,"participacao_total_pct":0.01},{"produto":"Trend IMA-B 5+ & Bolsa Americana Dólar XP Seg Prev FIM RL","marco":1.92,"abril":0.61,"variacao":-1.31,"variacao_pct":-68.23,"total":2.53,"participacao_total_pct":0.01},{"produto":"Trend NTN-B 2050 XP Seg Prev FIC FIRF","marco":1.78,"abril":0.58,"variacao":-1.2,"variacao_pct":-67.42,"total":2.36,"participacao_total_pct":0.01},{"produto":"AZ Quest Luce Advisory FIC FIF RF CP LP","marco":1.22,"abril":1.12,"variacao":-0.1,"variacao_pct":-8.2,"total":2.34,"participacao_total_pct":0.01},{"produto":"Absolute Hedge FIC de FIF Multimercado RL","marco":1.22,"abril":1.12,"variacao":-0.1,"variacao_pct":-8.2,"total":2.34,"participacao_total_pct":0.01},{"produto":"ARX Income FIC de FIF em Ações RL","marco":1.13,"abril":1.08,"variacao":-0.05,"variacao_pct":-4.42,"total":2.21,"participacao_total_pct":0.01},{"produto":"WHG RF Dinâmico FIC FIM","marco":1.12,"abril":1.03,"variacao":-0.09,"variacao_pct":-8.04,"total":2.15,"participacao_total_pct":0.01},{"produto":"Sparta Debêntures Incentivadas 45 FIC de FIF Infra RF RL","marco":1.12,"abril":1.02,"variacao":-0.1,"variacao_pct":-8.93,"total":2.14,"participacao_total_pct":0.01},{"produto":"Novus RF Isento FIC FI Infraestrutura CP RL","marco":1.12,"abril":1.01,"variacao":-0.11,"variacao_pct":-9.82,"total":2.13,"participacao_total_pct":0.01},{"produto":"Hashdex 40 Nasdaq Crypto Index Xp Seg Prev Ficfim Rl","marco":0.0,"abril":2.02,"variacao":2.02,"variacao_pct":null,"total":2.02,"participacao_total_pct":0.01},{"produto":"Adam Renda Fixa Ativa Advisory FIC FIF RF LP RL","marco":1.05,"abril":0.96,"variacao":-0.09,"variacao_pct":-8.57,"total":2.01,"participacao_total_pct":0.01},{"produto":"SulAmérica Premium FIRF Referenciado DI CP","marco":0.99,"abril":0.91,"variacao":-0.08,"variacao_pct":-8.08,"total":1.9,"participacao_total_pct":0.01},{"produto":"Spx Long Bias Xp Seguros Prev Fic Fim Rl","marco":0.0,"abril":1.88,"variacao":1.88,"variacao_pct":null,"total":1.88,"participacao_total_pct":0.01},{"produto":"Hix Xp Seg Prev Fic Fim","marco":0.0,"abril":1.82,"variacao":1.82,"variacao_pct":null,"total":1.82,"participacao_total_pct":0.01},{"produto":"Itaú Janeiro Distribuidores FIF CIC Mult - Resp Limitada","marco":0.37,"abril":1.32,"variacao":0.95,"variacao_pct":256.76,"total":1.69,"participacao_total_pct":0.01},{"produto":"Trend Inflação Curta XP Seg Prev FICFI RF","marco":0.88,"abril":0.8,"variacao":-0.08,"variacao_pct":-9.09,"total":1.68,"participacao_total_pct":0.01},{"produto":"Augme 30 II CIC de CIRF CP LP RL","marco":0.87,"abril":0.8,"variacao":-0.07,"variacao_pct":-8.05,"total":1.67,"participacao_total_pct":0.01},{"produto":"AZ Quest Advisory Total Return FIC FIF Multimercado","marco":0.35,"abril":1.3,"variacao":0.95,"variacao_pct":271.43,"total":1.65,"participacao_total_pct":0.01},{"produto":"ARX Fuji FIC de FIF RF CP RL","marco":0.13,"abril":1.52,"variacao":1.39,"variacao_pct":1069.23,"total":1.65,"participacao_total_pct":0.01},{"produto":"XPAG11 - XP Crédito Agro","marco":0.58,"abril":0.78,"variacao":0.2,"variacao_pct":34.48,"total":1.36,"participacao_total_pct":0.01},{"produto":"Trend Inflação Longa FIF FIRF RL","marco":0.65,"abril":0.65,"variacao":0.0,"variacao_pct":0.0,"total":1.3,"participacao_total_pct":0.01},{"produto":"Trend Imab5+ & Bolsa Americana Dólar Xp Seg Prev Fim Rl","marco":0.0,"abril":1.17,"variacao":1.17,"variacao_pct":null,"total":1.17,"participacao_total_pct":0.01},{"produto":"BTG Pactual Tesouro IPCA Curto FIRF REF","marco":0.59,"abril":0.54,"variacao":-0.05,"variacao_pct":-8.47,"total":1.13,"participacao_total_pct":0.01},{"produto":"Trend Inflação Geral FIRF LP RL","marco":0.57,"abril":0.53,"variacao":-0.04,"variacao_pct":-7.02,"total":1.1,"participacao_total_pct":0.01},{"produto":"Mapfre FIF RF RL","marco":0.56,"abril":0.52,"variacao":-0.04,"variacao_pct":-7.14,"total":1.08,"participacao_total_pct":0.01},{"produto":"Trend B50 Prev Xp Seg Fic Firf","marco":0.0,"abril":1.08,"variacao":1.08,"variacao_pct":null,"total":1.08,"participacao_total_pct":0.01},{"produto":"Vinland Long Only FIC FIA","marco":0.53,"abril":0.51,"variacao":-0.02,"variacao_pct":-3.77,"total":1.04,"participacao_total_pct":0.0},{"produto":"Dahlia Ações Advisory FIF em FIC de FIA","marco":0.53,"abril":0.5,"variacao":-0.03,"variacao_pct":-5.66,"total":1.03,"participacao_total_pct":0.0},{"produto":"Selection Multimercado Plus FIC FIM","marco":0.65,"abril":0.36,"variacao":-0.29,"variacao_pct":-44.62,"total":1.01,"participacao_total_pct":0.0},{"produto":"Western Asset US Index 500 FIF","marco":0.51,"abril":0.47,"variacao":-0.04,"variacao_pct":-7.84,"total":0.98,"participacao_total_pct":0.0},{"produto":"XP Inflação Referenciado IPCA FIRF LP RL","marco":0.49,"abril":0.45,"variacao":-0.04,"variacao_pct":-8.16,"total":0.94,"participacao_total_pct":0.0},{"produto":"ARX Elbrus Pro Advisory I FIC Incentivado FIF Infra RF RL","marco":0.49,"abril":0.45,"variacao":-0.04,"variacao_pct":-8.16,"total":0.94,"participacao_total_pct":0.0},{"produto":"Daycoval Classic CIC FIRF CP RL","marco":0.48,"abril":0.44,"variacao":-0.04,"variacao_pct":-8.33,"total":0.92,"participacao_total_pct":0.0},{"produto":"Moat Capital Equity Hedge FIF CIC Multimercado RL CI RF - Subclasse I","marco":0.47,"abril":0.43,"variacao":-0.04,"variacao_pct":-8.51,"total":0.9,"participacao_total_pct":0.0},{"produto":"SPX Seahawk Debêntures Incentivadas D45 FIF CIC Infra RF CP LP RL","marco":0.47,"abril":0.42,"variacao":-0.05,"variacao_pct":-10.64,"total":0.89,"participacao_total_pct":0.0},{"produto":"AZ Quest Luce FIC de FIF RF CP LP RL","marco":0.45,"abril":0.42,"variacao":-0.03,"variacao_pct":-6.67,"total":0.87,"participacao_total_pct":0.0},{"produto":"AZ Quest Debêntures Incentivadas CP FIC de FIF Incentivado de Investimento em Infra RF","marco":0.0,"abril":0.87,"variacao":0.87,"variacao_pct":null,"total":0.87,"participacao_total_pct":0.0},{"produto":"CPAC11 - Capitânia Agro Crédito","marco":0.44,"abril":0.4,"variacao":-0.04,"variacao_pct":-9.09,"total":0.84,"participacao_total_pct":0.0},{"produto":"Plural High Grade FIF RF CP RL","marco":0.43,"abril":0.4,"variacao":-0.03,"variacao_pct":-6.98,"total":0.83,"participacao_total_pct":0.0},{"produto":"Trend Prata FIM RL","marco":0.53,"abril":0.28,"variacao":-0.25,"variacao_pct":-47.17,"total":0.81,"participacao_total_pct":0.0},{"produto":"Trend Inflação Curta FIRF LP RL","marco":0.35,"abril":0.33,"variacao":-0.02,"variacao_pct":-5.71,"total":0.68,"participacao_total_pct":0.0},{"produto":"LCA 26C03874884","marco":0.65,"abril":0.0,"variacao":-0.65,"variacao_pct":-100.0,"total":0.65,"participacao_total_pct":0.0},{"produto":"BTG Pactual Yield DI FIF RF","marco":0.28,"abril":0.26,"variacao":-0.02,"variacao_pct":-7.14,"total":0.54,"participacao_total_pct":0.0},{"produto":"Riza Lotus FIF RF - Referenciada DI CP RL","marco":0.25,"abril":0.23,"variacao":-0.02,"variacao_pct":-8.0,"total":0.48,"participacao_total_pct":0.0},{"produto":"Iridium Apollo FIF RF CP LP RL","marco":0.25,"abril":0.23,"variacao":-0.02,"variacao_pct":-8.0,"total":0.48,"participacao_total_pct":0.0},{"produto":"Wellington Asia Technology Advisory FIA RL","marco":0.23,"abril":0.23,"variacao":0.0,"variacao_pct":0.0,"total":0.46,"participacao_total_pct":0.0},{"produto":"Occam Long Biased Advisory FIC FIF Multi RL","marco":0.23,"abril":0.22,"variacao":-0.01,"variacao_pct":-4.35,"total":0.45,"participacao_total_pct":0.0},{"produto":"Sparta Debêntures Incentivadas Inflação FIC de Fundos Incentivados de Investimento Financeiro","marco":0.0,"abril":0.42,"variacao":0.42,"variacao_pct":null,"total":0.42,"participacao_total_pct":0.0},{"produto":"Wellington European Equity Advisory FIA RL","marco":0.19,"abril":0.17,"variacao":-0.02,"variacao_pct":-10.53,"total":0.36,"participacao_total_pct":0.0},{"produto":"Western Asset IMA-B5 FIF RF","marco":0.36,"abril":0.0,"variacao":-0.36,"variacao_pct":-100.0,"total":0.36,"participacao_total_pct":0.0},{"produto":"LCI 25E02672218","marco":0.0,"abril":0.36,"variacao":0.36,"variacao_pct":null,"total":0.36,"participacao_total_pct":0.0},{"produto":"Persevera Trinity FIRF REF DI RL","marco":0.18,"abril":0.17,"variacao":-0.01,"variacao_pct":-5.56,"total":0.35,"participacao_total_pct":0.0},{"produto":"LCA 26B05135117","marco":0.34,"abril":0.0,"variacao":-0.34,"variacao_pct":-100.0,"total":0.34,"participacao_total_pct":0.0},{"produto":"XP Corporate Top CP XP Seg Prev FIC FIM RL","marco":0.18,"abril":0.16,"variacao":-0.02,"variacao_pct":-11.11,"total":0.34,"participacao_total_pct":0.0},{"produto":"Sulamérica Prestige Strategie Prev XP Seg FIC FIM CP RL","marco":0.21,"abril":0.07,"variacao":-0.14,"variacao_pct":-66.67,"total":0.28,"participacao_total_pct":0.0},{"produto":"VICA11 - Vinci Crédito FIAgro","marco":0.0,"abril":0.27,"variacao":0.27,"variacao_pct":null,"total":0.27,"participacao_total_pct":0.0},{"produto":"CDB FLU CDBC25C8D2L","marco":0.0,"abril":0.24,"variacao":0.24,"variacao_pct":null,"total":0.24,"participacao_total_pct":0.0},{"produto":"PAAG11 - Pátria Crédito Agrícola FiAgro","marco":0.11,"abril":0.1,"variacao":-0.01,"variacao_pct":-9.09,"total":0.21,"participacao_total_pct":0.0},{"produto":"Trend Bitcoin FIM RL","marco":0.1,"abril":0.1,"variacao":0.0,"variacao_pct":0.0,"total":0.2,"participacao_total_pct":0.0},{"produto":"Trend Bolsa Americana FIA RL","marco":0.1,"abril":0.09,"variacao":-0.01,"variacao_pct":-10.0,"total":0.19,"participacao_total_pct":0.0},{"produto":"XP Liquidez FIC RF REF DI CP RL","marco":0.12,"abril":0.05,"variacao":-0.07,"variacao_pct":-58.33,"total":0.17,"participacao_total_pct":0.0},{"produto":"ARX Elbrus Advisory FIC Incentivado FIF em Infra RF RL","marco":0.09,"abril":0.08,"variacao":-0.01,"variacao_pct":-11.11,"total":0.17,"participacao_total_pct":0.0},{"produto":"Fundo 24 Horas FIRF RL","marco":0.14,"abril":0.01,"variacao":-0.13,"variacao_pct":-92.86,"total":0.15,"participacao_total_pct":0.0},{"produto":"Trend Nasdaq 100 FIM RL","marco":0.06,"abril":0.07,"variacao":0.01,"variacao_pct":16.67,"total":0.13,"participacao_total_pct":0.0},{"produto":"Western Asset RF Ativo FI","marco":0.07,"abril":0.06,"variacao":-0.01,"variacao_pct":-14.29,"total":0.13,"participacao_total_pct":0.0},{"produto":"CDB PRE DU CDB12686T2L","marco":0.0,"abril":0.12,"variacao":0.12,"variacao_pct":null,"total":0.12,"participacao_total_pct":0.0},{"produto":"Trend Bolsas Europeias FIA RL","marco":0.06,"abril":0.05,"variacao":-0.01,"variacao_pct":-16.67,"total":0.11,"participacao_total_pct":0.0},{"produto":"Sulamérica Prestige Strategie Prev Xp Seg Ficfirf Cp Rl","marco":0.0,"abril":0.07,"variacao":0.07,"variacao_pct":null,"total":0.07,"participacao_total_pct":0.0},{"produto":"Sulamérica Prestige Strategie Prev XP Seg FICFIRF CP RL","marco":0.0,"abril":0.06,"variacao":0.06,"variacao_pct":null,"total":0.06,"participacao_total_pct":0.0},{"produto":"Legato Liquidez Classe Investimento RF Referenciada DI RL","marco":0.01,"abril":0.01,"variacao":0.0,"variacao_pct":0.0,"total":0.02,"participacao_total_pct":0.0},{"produto":"Valora Absolute FIF RF CP LP RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Tarpon GT 90 FIF FIA","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"XP Fundo Mútuo de Privatização Eletrobrás RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Vinci Capital Partners IV FIP Classe A - Trend PE XIX FIC FI RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Trend Investback V - Inifinite","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Absolute Hidra CDI Plus Advisory FIC FI Infra RF CP RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Legacy Absoluto Advisory FIF em Cotas de FIM","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Trend Investback IV - One","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"SulAmérica Premium Plus FIRF Referenciado DI CP","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Legacy Capital Credit Advisory FIC FIM CP","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"XP Private Equity II FIP Classe A e A1 - Trend PE XVIII FIC","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Capitânia Infra Advisory Sênior I RF FI-Infra","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Verde AM X60 Advisory FIC de FIF Multimercado RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Itaú Janeiro Distribuidores FIF CIC RF LP - Resp Limitada","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"ACE Capital Advisory FIF CIC Multi RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Pipa FIRF LP","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"JGP Strategy Advisory FIC FIF Multimercado RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Legacy Capital Credit Horizon Senior Incentivado FIF CIC RF RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"XP CDI 94 Julho 2026 FII","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Arca Grão XP Seg Prev Advisory FIC FIM","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Trend Pós II XP Seg FIC FIM RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Dahlia 70 Advisory XP Seg Prev FIC FIM","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"XP Corporate Light CP XP Seg Prev FIC FIM RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"JGP Multimercado Prev Advisory XP Seg FICFI","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Adam Icatu Prev FIC FIM","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Icatu Seg Minha Aposentadoria 2020 FIC FIM","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Capitânia Previdence Advisory Icatu FIRF CP","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"AZ Quest Advisory Icatu Multi Prev FIC FIM","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Xp Corporate Light Cp Xp Seg Fic Rf Rl","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Dahlia 70 Advisory Xp Seg Prev Fic Fim","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Trend Pós Ii Xp Seg Ficfim Rl","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"XP CDI 94 Jul/26 FII RL","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"Legacy Capital Credit Master CIM CP RL - Subclasse Legacy Credit Advisory","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"CDB FLU CDB22634T7Q","marco":0.0,"abril":0.0,"variacao":0.0,"variacao_pct":0,"total":0.0,"participacao_total_pct":0.0},{"produto":"[MULTA] Desconto de Transferência de Clientes - Assessor: A51495 Cliente: 202451","marco":-50.55,"abril":-11.58,"variacao":38.97,"variacao_pct":77.09,"total":-62.13,"participacao_total_pct":-0.3},{"produto":"Fee de Plataforma","marco":-58.74,"abril":-53.74,"variacao":5.0,"variacao_pct":8.51,"total":-112.48,"participacao_total_pct":-0.54}],"categories":[{"categoria":"FEE FIXO","marco":3017.0,"abril":2675.81,"total":5692.81,"participacao_total_pct":27.31},{"categoria":"TX ADM","marco":1921.69,"abril":1651.44,"total":3573.13,"participacao_total_pct":17.14},{"categoria":"RENDA FIXA","marco":820.32,"abril":1502.96,"total":2323.28,"participacao_total_pct":11.15},{"categoria":"BOVESPA","marco":1940.94,"abril":66.5,"total":2007.44,"participacao_total_pct":9.63},{"categoria":"BTC","marco":920.01,"abril":1027.9,"total":1947.91,"participacao_total_pct":9.35},{"categoria":"PREVIDÊNCIA","marco":962.21,"abril":836.96,"total":1799.17,"participacao_total_pct":8.63},{"categoria":"BOVESPA Self Service","marco":25.61,"abril":1369.96,"total":1395.57,"participacao_total_pct":6.7},{"categoria":"Câmbio","marco":556.12,"abril":707.52,"total":1263.64,"participacao_total_pct":6.06},{"categoria":"Mercado Internacional","marco":223.28,"abril":0.0,"total":223.28,"participacao_total_pct":1.07},{"categoria":"OFERTA FII","marco":199.36,"abril":14.87,"total":214.23,"participacao_total_pct":1.03},{"categoria":"BOVESPA FIIs","marco":95.15,"abril":89.08,"total":184.23,"participacao_total_pct":0.88},{"categoria":"Câmbio - Mercado Internacional","marco":0.0,"abril":113.19,"total":113.19,"participacao_total_pct":0.54},{"categoria":"Crédito","marco":54.27,"abril":53.08,"total":107.35,"participacao_total_pct":0.52},{"categoria":"SECUNDÁRIO FIIs","marco":0.0,"abril":54.43,"total":54.43,"participacao_total_pct":0.26},{"categoria":"Crédito Pessoal","marco":0.0,"abril":3.93,"total":3.93,"participacao_total_pct":0.02},{"categoria":"Desconto de Transferência de Clientes","marco":-50.55,"abril":-11.58,"total":-62.13,"participacao_total_pct":-0.3}],"topClients":[{"cliente":"15522896","marco":1287.45,"abril":1245.09,"variacao":-42.36,"variacao_pct":-3.29,"total":2532.54,"participacao_total_pct":12.15},{"cliente":"4306537","marco":820.47,"abril":812.74,"variacao":-7.73,"variacao_pct":-0.94,"total":1633.21,"participacao_total_pct":7.84},{"cliente":"427879","marco":657.71,"abril":718.45,"variacao":60.74,"variacao_pct":9.24,"total":1376.16,"participacao_total_pct":6.6},{"cliente":"11625644","marco":228.05,"abril":570.36,"variacao":342.31,"variacao_pct":150.1,"total":798.41,"participacao_total_pct":3.83},{"cliente":"399604","marco":430.64,"abril":217.58,"variacao":-213.06,"variacao_pct":-49.48,"total":648.22,"participacao_total_pct":3.11},{"cliente":"208717","marco":380.82,"abril":144.61,"variacao":-236.21,"variacao_pct":-62.03,"total":525.43,"participacao_total_pct":2.52},{"cliente":"510923","marco":445.48,"abril":9.92,"variacao":-435.56,"variacao_pct":-97.77,"total":455.4,"participacao_total_pct":2.19},{"cliente":"3756156","marco":73.02,"abril":379.64,"variacao":306.62,"variacao_pct":419.91,"total":452.66,"participacao_total_pct":2.17},{"cliente":"2492084","marco":228.31,"abril":207.97,"variacao":-20.34,"variacao_pct":-8.91,"total":436.28,"participacao_total_pct":2.09},{"cliente":"12920364","marco":255.44,"abril":164.01,"variacao":-91.43,"variacao_pct":-35.79,"total":419.45,"participacao_total_pct":2.01},{"cliente":"2471574","marco":218.1,"abril":199.78,"variacao":-18.32,"variacao_pct":-8.4,"total":417.88,"participacao_total_pct":2.01},{"cliente":"8101414","marco":0.18,"abril":387.75,"variacao":387.57,"variacao_pct":215316.67,"total":387.93,"participacao_total_pct":1.86},{"cliente":"3505920","marco":185.32,"abril":197.93,"variacao":12.61,"variacao_pct":6.8,"total":383.25,"participacao_total_pct":1.84},{"cliente":"7118251","marco":193.49,"abril":175.19,"variacao":-18.3,"variacao_pct":-9.46,"total":368.68,"participacao_total_pct":1.77},{"cliente":"18751365","marco":190.67,"abril":169.52,"variacao":-21.15,"variacao_pct":-11.09,"total":360.19,"participacao_total_pct":1.73},{"cliente":"3924218","marco":188.48,"abril":166.01,"variacao":-22.47,"variacao_pct":-11.92,"total":354.49,"participacao_total_pct":1.7},{"cliente":"3521868","marco":176.51,"abril":167.64,"variacao":-8.87,"variacao_pct":-5.03,"total":344.15,"participacao_total_pct":1.65},{"cliente":"18592369","marco":0.0,"abril":341.17,"variacao":341.17,"variacao_pct":null,"total":341.17,"participacao_total_pct":1.64},{"cliente":"4270042","marco":176.51,"abril":161.28,"variacao":-15.23,"variacao_pct":-8.63,"total":337.79,"participacao_total_pct":1.62},{"cliente":"2336931","marco":167.37,"abril":138.7,"variacao":-28.67,"variacao_pct":-17.13,"total":306.07,"participacao_total_pct":1.47}],"topProducts":[{"produto":"Fee Fixo","marco":2253.23,"abril":2017.38,"variacao":-235.85,"variacao_pct":-10.47,"total":4270.61,"participacao_total_pct":20.49},{"produto":"Mesa","marco":1940.94,"abril":1445.08,"variacao":-495.86,"variacao_pct":-25.55,"total":3386.02,"participacao_total_pct":16.25},{"produto":"BTC - Receita Tomador","marco":767.69,"abril":781.47,"variacao":13.78,"variacao_pct":1.79,"total":1549.16,"participacao_total_pct":7.43},{"produto":"Exceção RV","marco":822.51,"abril":712.17,"variacao":-110.34,"variacao_pct":-13.42,"total":1534.68,"participacao_total_pct":7.36},{"produto":"USD","marco":556.12,"abril":820.71,"variacao":264.59,"variacao_pct":47.58,"total":1376.83,"participacao_total_pct":6.61},{"produto":"AZ Quest Valore FIRF CP","marco":438.96,"abril":330.79,"variacao":-108.17,"variacao_pct":-24.64,"total":769.75,"participacao_total_pct":3.69},{"produto":"BTC - Receita Doador","marco":152.32,"abril":246.43,"variacao":94.11,"variacao_pct":61.78,"total":398.75,"participacao_total_pct":1.91},{"produto":"CDB PRE DU CDB426AM9AB","marco":0.0,"abril":387.54,"variacao":387.54,"variacao_pct":null,"total":387.54,"participacao_total_pct":1.86},{"produto":"CDB FLU CDB825CNV4L","marco":332.94,"abril":0.0,"variacao":-332.94,"variacao_pct":-100.0,"total":332.94,"participacao_total_pct":1.6},{"produto":"Real Investor 100 XP Seg Ad FICFIA RL","marco":200.9,"abril":64.56,"variacao":-136.34,"variacao_pct":-67.86,"total":265.46,"participacao_total_pct":1.27},{"produto":"CDB FLU CDB121JQB2J","marco":244.47,"abril":0.0,"variacao":-244.47,"variacao_pct":-100.0,"total":244.47,"participacao_total_pct":1.17},{"produto":"Fund","marco":223.28,"abril":0.0,"variacao":-223.28,"variacao_pct":-100.0,"total":223.28,"participacao_total_pct":1.07},{"produto":"CDB PRE DU CDB426DYV0J","marco":0.0,"abril":217.33,"variacao":217.33,"variacao_pct":null,"total":217.33,"participacao_total_pct":1.04},{"produto":"NTN-B 760198","marco":83.25,"abril":128.62,"variacao":45.37,"variacao_pct":54.5,"total":211.87,"participacao_total_pct":1.02},{"produto":"Real Investor FIC de FIF em Ações RL","marco":102.4,"abril":93.93,"variacao":-8.47,"variacao_pct":-8.27,"total":196.33,"participacao_total_pct":0.94},{"produto":"Sparta Top Advisory FIC FIF RF CP LP RL","marco":99.64,"abril":91.43,"variacao":-8.21,"variacao_pct":-8.24,"total":191.07,"participacao_total_pct":0.92},{"produto":"ARX Denali XP Seg Prev FIC FIRF CP RL","marco":99.33,"abril":87.06,"variacao":-12.27,"variacao_pct":-12.35,"total":186.39,"participacao_total_pct":0.89},{"produto":"Valora CRA FI Agro","marco":185.02,"abril":0.0,"variacao":-185.02,"variacao_pct":-100.0,"total":185.02,"participacao_total_pct":0.89},{"produto":"Kinea Alpes Prev XP Seg MM CP FICFI RL","marco":133.06,"abril":42.45,"variacao":-90.61,"variacao_pct":-68.1,"total":175.51,"participacao_total_pct":0.84},{"produto":"CDB FLU CDB426CWG7I","marco":0.0,"abril":164.35,"variacao":164.35,"variacao_pct":null,"total":164.35,"participacao_total_pct":0.79}],"productShare":[{"produto":"Fee Fixo","marco":2253.23,"abril":2017.38,"variacao":-235.85,"variacao_pct":-10.47,"total":4270.61,"participacao_total_pct":20.49,"share_positive_pct":20.32},{"produto":"Mesa","marco":1940.94,"abril":1445.08,"variacao":-495.86,"variacao_pct":-25.55,"total":3386.02,"participacao_total_pct":16.25,"share_positive_pct":16.11},{"produto":"BTC - Receita Tomador","marco":767.69,"abril":781.47,"variacao":13.78,"variacao_pct":1.79,"total":1549.16,"participacao_total_pct":7.43,"share_positive_pct":7.37},{"produto":"Exceção RV","marco":822.51,"abril":712.17,"variacao":-110.34,"variacao_pct":-13.42,"total":1534.68,"participacao_total_pct":7.36,"share_positive_pct":7.3},{"produto":"USD","marco":556.12,"abril":820.71,"variacao":264.59,"variacao_pct":47.58,"total":1376.83,"participacao_total_pct":6.61,"share_positive_pct":6.55},{"produto":"AZ Quest Valore FIRF CP","marco":438.96,"abril":330.79,"variacao":-108.17,"variacao_pct":-24.64,"total":769.75,"participacao_total_pct":3.69,"share_positive_pct":3.66},{"produto":"BTC - Receita Doador","marco":152.32,"abril":246.43,"variacao":94.11,"variacao_pct":61.78,"total":398.75,"participacao_total_pct":1.91,"share_positive_pct":1.9},{"produto":"CDB PRE DU CDB426AM9AB","marco":0.0,"abril":387.54,"variacao":387.54,"variacao_pct":null,"total":387.54,"participacao_total_pct":1.86,"share_positive_pct":1.84},{"produto":"CDB FLU CDB825CNV4L","marco":332.94,"abril":0.0,"variacao":-332.94,"variacao_pct":-100.0,"total":332.94,"participacao_total_pct":1.6,"share_positive_pct":1.58},{"produto":"Real Investor 100 XP Seg Ad FICFIA RL","marco":200.9,"abril":64.56,"variacao":-136.34,"variacao_pct":-67.86,"total":265.46,"participacao_total_pct":1.27,"share_positive_pct":1.26},{"produto":"CDB FLU CDB121JQB2J","marco":244.47,"abril":0.0,"variacao":-244.47,"variacao_pct":-100.0,"total":244.47,"participacao_total_pct":1.17,"share_positive_pct":1.16},{"produto":"Fund","marco":223.28,"abril":0.0,"variacao":-223.28,"variacao_pct":-100.0,"total":223.28,"participacao_total_pct":1.07,"share_positive_pct":1.06}],"clientShare":[{"cliente":"15522896","marco":1287.45,"abril":1245.09,"variacao":-42.36,"variacao_pct":-3.29,"total":2532.54,"participacao_total_pct":12.15,"share_positive_pct":12.15},{"cliente":"4306537","marco":820.47,"abril":812.74,"variacao":-7.73,"variacao_pct":-0.94,"total":1633.21,"participacao_total_pct":7.84,"share_positive_pct":7.84},{"cliente":"427879","marco":657.71,"abril":718.45,"variacao":60.74,"variacao_pct":9.24,"total":1376.16,"participacao_total_pct":6.6,"share_positive_pct":6.6},{"cliente":"11625644","marco":228.05,"abril":570.36,"variacao":342.31,"variacao_pct":150.1,"total":798.41,"participacao_total_pct":3.83,"share_positive_pct":3.83},{"cliente":"399604","marco":430.64,"abril":217.58,"variacao":-213.06,"variacao_pct":-49.48,"total":648.22,"participacao_total_pct":3.11,"share_positive_pct":3.11},{"cliente":"208717","marco":380.82,"abril":144.61,"variacao":-236.21,"variacao_pct":-62.03,"total":525.43,"participacao_total_pct":2.52,"share_positive_pct":2.52},{"cliente":"510923","marco":445.48,"abril":9.92,"variacao":-435.56,"variacao_pct":-97.77,"total":455.4,"participacao_total_pct":2.19,"share_positive_pct":2.19},{"cliente":"3756156","marco":73.02,"abril":379.64,"variacao":306.62,"variacao_pct":419.91,"total":452.66,"participacao_total_pct":2.17,"share_positive_pct":2.17},{"cliente":"2492084","marco":228.31,"abril":207.97,"variacao":-20.34,"variacao_pct":-8.91,"total":436.28,"participacao_total_pct":2.09,"share_positive_pct":2.09},{"cliente":"12920364","marco":255.44,"abril":164.01,"variacao":-91.43,"variacao_pct":-35.79,"total":419.45,"participacao_total_pct":2.01,"share_positive_pct":2.01},{"cliente":"2471574","marco":218.1,"abril":199.78,"variacao":-18.32,"variacao_pct":-8.4,"total":417.88,"participacao_total_pct":2.01,"share_positive_pct":2.01},{"cliente":"8101414","marco":0.18,"abril":387.75,"variacao":387.57,"variacao_pct":215316.67,"total":387.93,"participacao_total_pct":1.86,"share_positive_pct":1.86}]};
+    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+
+    const color = {
+      teal: '#202020',
+      orange: '#b7a066',
+      green: '#7f6b35',
+      gold: '#d8c894',
+      red: '#b42318',
+      gray: '#ded8c9',
+      ink: '#202020',
+      muted: '#6d6a60'
+    };
+
+    function formatMoney(value) {
+      return money.format(value || 0);
+    }
+
+    function formatPct(value) {
+      if (value === null || value === undefined || Number.isNaN(value)) return 'n/a';
+      return number.format(value) + '%';
+    }
+
+    function cls(value) {
+      return value >= 0 ? 'positive' : 'negative';
+    }
+
+    function truncate(text, max) {
+      if (!text) return '';
+      return text.length > max ? text.slice(0, max - 1) + '…' : text;
+    }
+
+    function drawBarChart(canvas, labels, series, options = {}) {
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      const pad = { top: 22, right: 22, bottom: 46, left: options.left || 86 };
+      const w = rect.width - pad.left - pad.right;
+      const h = rect.height - pad.top - pad.bottom;
+      const allValues = series.flatMap(s => s.values);
+      const min = Math.min(0, ...allValues);
+      const max = Math.max(1, ...allValues);
+      const span = max - min || 1;
+      const zeroY = pad.top + h - ((0 - min) / span) * h;
+      ctx.strokeStyle = '#dfe6ea';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, zeroY);
+      ctx.lineTo(pad.left + w, zeroY);
+      ctx.stroke();
+
+      ctx.fillStyle = color.muted;
+      ctx.font = '12px Segoe UI, Arial';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const value = min + (span / 4) * i;
+        const y = pad.top + h - ((value - min) / span) * h;
+        ctx.strokeStyle = '#edf1f4';
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + w, y);
+        ctx.stroke();
+        ctx.fillText(money.format(value).replace(',00', ''), pad.left - 8, y);
+      }
+
+      const groupW = w / labels.length;
+      const barGap = Math.min(10, groupW * .08);
+      const barW = Math.max(5, (groupW - barGap * (series.length + 1)) / series.length);
+      labels.forEach((label, i) => {
+        series.forEach((s, j) => {
+          const value = s.values[i] || 0;
+          const x = pad.left + i * groupW + barGap + j * (barW + barGap);
+          const y = pad.top + h - ((value - min) / span) * h;
+          const top = Math.min(y, zeroY);
+          const height = Math.max(1, Math.abs(zeroY - y));
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, top, barW, height);
+        });
+        ctx.save();
+        ctx.translate(pad.left + i * groupW + groupW / 2, pad.top + h + 18);
+        ctx.rotate(labels.length > 6 ? -Math.PI / 5 : 0);
+        ctx.fillStyle = color.ink;
+        ctx.textAlign = labels.length > 6 ? 'right' : 'center';
+        ctx.fillText(truncate(label, options.labelMax || 18), 0, 0);
+        ctx.restore();
+      });
+
+      let lx = pad.left;
+      series.forEach(s => {
+        ctx.fillStyle = s.color;
+        ctx.fillRect(lx, 2, 10, 10);
+        ctx.fillStyle = color.muted;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(s.name, lx + 15, 0);
+        lx += ctx.measureText(s.name).width + 42;
+      });
+    }
+
+    function drawHorizontalBarChart(canvas, rows, labelKey, valueKey, options = {}) {
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      const pad = { top: 14, right: 24, bottom: 26, left: options.left || 190 };
+      const w = rect.width - pad.left - pad.right;
+      const h = rect.height - pad.top - pad.bottom;
+      const max = Math.max(1, ...rows.map(r => Math.max(0, r[valueKey])));
+      const rowH = h / rows.length;
+      ctx.font = '12px Segoe UI, Arial';
+      rows.forEach((row, i) => {
+        const y = pad.top + i * rowH + rowH * .18;
+        const barH = Math.max(6, rowH * .5);
+        const width = Math.max(2, Math.max(0, row[valueKey]) / max * w);
+        ctx.fillStyle = i % 2 ? '#f7fafb' : '#ffffff';
+        ctx.fillRect(0, pad.top + i * rowH, rect.width, rowH);
+        ctx.fillStyle = color.ink;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(truncate(row[labelKey], options.labelMax || 28), pad.left - 10, y + barH / 2);
+        ctx.fillStyle = options.barColor || color.teal;
+        ctx.fillRect(pad.left, y, width, barH);
+        ctx.fillStyle = color.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText(formatMoney(row[valueKey]), pad.left + width + 6, y + barH / 2);
+      });
+    }
+
+    function drawDonut(canvas, rows, labelKey, valueKey) {
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      const values = rows.map(r => Math.max(0, r[valueKey]));
+      const total = values.reduce((a, b) => a + b, 0) || 1;
+      const cx = rect.width * .35;
+      const cy = rect.height * .47;
+      const radius = Math.min(rect.width, rect.height) * .29;
+      const palette = [color.teal, color.orange, color.green, color.gold, '#5f6368', '#8d7a4d', '#383838', '#c6b276', '#78756d', '#a28d57', '#545454', '#e2d6b0'];
+      let angle = -Math.PI / 2;
+      rows.forEach((row, i) => {
+        const slice = values[i] / total * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, angle, angle + slice);
+        ctx.closePath();
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fill();
+        angle += slice;
+      });
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * .58, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = color.ink;
+      ctx.font = '700 16px Segoe UI, Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('Top 12', cx, cy - 2);
+      ctx.font = '12px Segoe UI, Arial';
+      ctx.fillStyle = color.muted;
+      ctx.fillText('positivos', cx, cy + 16);
+
+      const lx = rect.width * .62;
+      let ly = 26;
+      ctx.textAlign = 'left';
+      rows.slice(0, 8).forEach((row, i) => {
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fillRect(lx, ly + 3, 10, 10);
+        ctx.fillStyle = color.ink;
+        ctx.font = '12px Segoe UI, Arial';
+        ctx.fillText(truncate(row[labelKey], 28), lx + 16, ly);
+        ctx.fillStyle = color.muted;
+        ctx.fillText(formatPct(row.share_positive_pct), lx + 16, ly + 16);
+        ly += 34;
+      });
+    }
+
+    function renderKpis() {
+      const s = DATA.summary;
+      const kpis = [
+        ['Receita total', formatMoney(s.total), `${s.clientes} clientes | ${s.produtos} produtos`],
+        ['Março', formatMoney(s.marco), 'Receita bruta do mês'],
+        ['Abril', formatMoney(s.abril), 'Receita bruta do mês'],
+        ['Evolução', `${formatMoney(s.variacao)}`, `${formatPct(s.variacao_pct)} vs março`],
+      ];
+      document.getElementById('kpis').innerHTML = kpis.map(([label, value, detail], index) => `
+        <article class="kpi">
+          <span>${label}</span>
+          <strong class="${index === 3 ? cls(s.variacao) : ''}">${value}</strong>
+          <small>${detail}</small>
+        </article>
+      `).join('');
+    }
+
+    function tableRows(rows, labelKey, className) {
+      const maxShare = Math.max(1, ...rows.map(r => Math.abs(r.participacao_total_pct || 0)));
+      return rows.map(row => `
+        <tr>
+          <td class="${className}">${row[labelKey]}</td>
+          <td>${formatMoney(row.marco)}</td>
+          <td>${formatMoney(row.abril)}</td>
+          <td class="${cls(row.variacao)}">${formatMoney(row.variacao)}</td>
+          <td><span class="badge ${row.variacao >= 0 ? 'positive' : 'negative'}">${formatPct(row.variacao_pct)}</span></td>
+          <td><strong>${formatMoney(row.total)}</strong></td>
+          <td>
+            <div class="microbar">
+              <div class="track"><div class="fill" style="width:${Math.min(100, Math.abs(row.participacao_total_pct || 0) / maxShare * 100)}%"></div></div>
+              <span>${formatPct(row.participacao_total_pct)}</span>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderFilterableTable(kind) {
+      const isClient = kind === 'client';
+      const rows = isClient ? DATA.clients : DATA.products;
+      const searchEl = document.getElementById(isClient ? 'clientSearch' : 'productSearch');
+      const rowsEl = document.getElementById(isClient ? 'clientRows' : 'productRows');
+      const body = document.getElementById(isClient ? 'clientTable' : 'productTable');
+      const count = document.getElementById(isClient ? 'clientCount' : 'productCount');
+      const labelKey = isClient ? 'cliente' : 'produto';
+      const className = isClient ? 'client-name' : 'product-name';
+      const render = () => {
+        const term = searchEl.value.trim().toLowerCase();
+        let filtered = rows.filter(row => row[labelKey].toLowerCase().includes(term));
+        const limit = rowsEl.value === 'all' ? filtered.length : Number(rowsEl.value);
+        count.textContent = `${filtered.length} registros encontrados`;
+        body.innerHTML = tableRows(filtered.slice(0, limit), labelKey, className);
+      };
+      searchEl.addEventListener('input', render);
+      rowsEl.addEventListener('change', render);
+      render();
+    }
+
+    function renderCharts() {
+      drawBarChart(
+        document.getElementById('monthChart'),
+        DATA.monthTotals.map(d => d.mes),
+        [{ name: 'Receita', color: color.teal, values: DATA.monthTotals.map(d => d.receita) }],
+        { left: 100 }
+      );
+
+      drawHorizontalBarChart(
+        document.getElementById('categoryChart'),
+        DATA.categories.slice(0, 10),
+        'categoria',
+        'total',
+        { left: 148, labelMax: 21, barColor: color.green }
+      );
+
+      drawBarChart(
+        document.getElementById('clientChart'),
+        DATA.topClients.slice(0, 12).map(d => d.cliente),
+        [
+          { name: 'Março', color: color.teal, values: DATA.topClients.slice(0, 12).map(d => d.marco) },
+          { name: 'Abril', color: color.orange, values: DATA.topClients.slice(0, 12).map(d => d.abril) },
+        ],
+        { left: 100, labelMax: 12 }
+      );
+
+      drawHorizontalBarChart(
+        document.getElementById('productChart'),
+        DATA.topProducts.slice(0, 14),
+        'produto',
+        'total',
+        { left: 235, labelMax: 34, barColor: color.orange }
+      );
+
+      drawDonut(document.getElementById('productShareChart'), DATA.productShare, 'produto', 'total');
+    }
+
+    let redrawTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(redrawTimer);
+      redrawTimer = setTimeout(renderCharts, 150);
+    });
+
+    renderKpis();
+    renderCharts();
+    renderFilterableTable('client');
+    renderFilterableTable('product');
+  </script>
+</body>
+</html>
+
